@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Envoie le dernier commit (dataset privé) et lance un script sur Kaggle (2 x T4, privé).
 #   bash scripts/kaggle_push.sh quant-fr-q0 scripts/kaggle_q0.sh
-# Prérequis : jeton Kaggle dans ~/.kaggle (jamais dans le dépôt), et data/calib (scripts/prepare_calib.py).
+# Prérequis : jeton Kaggle dans ~/.config/quant-fr/kaggle_token (jamais dans le dépôt), et data/calib (scripts/prepare_calib.py).
 set -euo pipefail
 SLUG="$1"; JOB="$2"
 cd "$(dirname "$0")/.."
-KAGGLE=.venv/bin/kaggle
+KAGGLE=scripts/kaggle.sh
 USER_NAME="$("$KAGGLE" config view | awk -F': ' '/username/ {print $2}')"
 EXPECTED="${KAGGLE_ACCOUNT:-abrahila}"
 [ "$USER_NAME" = "$EXPECTED" ] || { echo "Compte Kaggle connecté : $USER_NAME (attendu : $EXPECTED)." >&2; exit 1; }
