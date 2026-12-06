@@ -1,0 +1,44 @@
+import json
+
+import pytest
+
+from quant_fr.agreement import agreement
+from quant_fr.calib import SHARD_DIRS, load_dialogues, select
+
+
+@pytest.fixture
+def root(tmp_path):
+    for lang, name in SHARD_DIRS.items():
+        d = tmp_path / "regen" / name
+        d.mkdir(parents=True)
+        rows = [{"id": f"{lang}-{i}", "lang": lang, "prompt": "p", "response": "r",
+                 "finish_reason": "length" if i == 0 else "stop"} for i in range(21)]
+        (d / "shard_00000.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    return tmp_path
+
+
+def test_truncated_answers_are_dropped(root):
+    ids = {r["id"] for r in load_dialogues(root, "fr")}
+    assert len(ids) == 20 and "fr-0" not in ids
+
+
+def test_mix_is_balanced_and_nested(root):
+    small, big = select(root, "mix", 8), select(root, "mix", 16)
+    assert [r["lang"] for r in small] == ["fr", "en"] * 4
+    assert big[:8] == small
+
+
+def test_not_enough_data(root):
+    with pytest.raises(ValueError):
+        select(root, "fr", 100)
+
+
+def test_agreement():
+    ref = {"a": [1, 2, 3, 4], "b": [5, 6]}
+    assert agreement(ref, ref) == {"n": 2, "identical": 1.0, "prefix": 1.0}
+    assert agreement(ref, {"a": [1, 2, 9, 4], "b": [5, 6]}) == {"n": 2, "identical": 0.5, "prefix": 0.75}
+
+
+def test_agreement_needs_same_prompts():
+    with pytest.raises(ValueError):
+        agreement({"a": [1]}, {"b": [1]})

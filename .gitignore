@@ -1,0 +1,52 @@
+# --- Secrets (ne jamais committer) ---
+.env
+.env.*
+*.token
+hf_token*
+kaggle.json
+.huggingface/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Modèles, checkpoints, gros fichiers ---
+checkpoints/
+outputs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# --- Données locales (publiées sur Hugging Face, pas sur GitHub) ---
+/data/
+*.parquet
+*.arrow
+*.jsonl
+
+# --- Résultats : on garde les JSON et summary.csv, pas les gros fichiers ---
+results/**/*.npy
+results/**/*.npz
+results/**/raw/
+
+# --- Éditeurs / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Sorties brutes téléchargées depuis Kaggle
+results/kaggle/
