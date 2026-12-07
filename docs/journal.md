@@ -51,7 +51,7 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 
 **Résultats (66 min, aucune erreur ; tableau complet dans `results/qe1/summary.md`)**
 
-- **Pas de perte plus forte en français.** Sur 18 écarts FR − EN, aucun ne montre une perte significativement plus forte en français. Quatre vont significativement dans l'autre sens : accord GPTQ (4B et 8B) et nll en 8B (AWQ et GPTQ). Pour la nll, l'écart disparaît en proportion de la perte de départ (environ +2 % dans les deux langues).
+- **Pas de perte plus forte en français.** Sur 16 écarts FR − EN, aucun ne montre une perte significativement plus forte en français. Quatre vont significativement dans l'autre sens : accord GPTQ (4B et 8B) et nll en 8B (AWQ et GPTQ). Pour la nll, l'écart disparaît en proportion de la perte de départ (environ +2 % dans les deux langues).
 - **Perte réelle du 4 bits en français :** 5 à 7 % des tokens changent, la traduction perd 0,35 à 0,50 point de chrF, la nll augmente de 0,04 à 0,11.
 - **Belebele FR :** −1,6 point (4B) et −2,0 points (8B) avec GPTQ, rien de mesurable avec AWQ.
 - **Global-MMLU-Lite FR :** aucun écart mesurable, mais l'IC est large (environ ± 3 points).
