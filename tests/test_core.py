@@ -4,7 +4,7 @@ import pytest
 
 from quant_fr.agreement import agreement
 from quant_fr.calib import SHARD_DIRS, load_dialogues, select
-from quant_fr.stats import bootstrap, paired_deltas
+from quant_fr.stats import bootstrap, merge_seeds, paired_deltas
 
 
 @pytest.fixture
@@ -51,3 +51,9 @@ def test_paired_stats():
     assert bootstrap(list(d.values())) == (0.5, 0.5, 0.5)
     mean, lo, hi = bootstrap([0.0, 1.0] * 50)
     assert mean == 0.5 and 0.35 < lo < 0.5 < hi < 0.65
+
+
+def test_merge_seeds():
+    runs = {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g_s0": {"nll": {"fr": {"a": 1.0}}, "mmlu": {"fr": {"a": 1.0}}},
+            "g_s1": {"nll": {"fr": {"a": 3.0}}}}
+    assert merge_seeds(runs) == {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g": {"nll": {"fr": {"a": 2.0}}}}

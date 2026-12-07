@@ -48,3 +48,10 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 
 - Aucune version AWQ ou GPTQ publique de Ministral-3-8B n'est apparue dans la recherche Hugging Face : il n'est pas dans Q-E1.
 - COLE et le résumé viendront avec les modèles finaux.
+
+## Q-E2 — langue de calibration, partie GPTQ (préparé le 2026-12-07, `quant-fr-qe2-gptq`)
+
+- Qwen3-4B, GPTQ W4A16, bf16, 128 dialogues de 512 tokens au plus : EN, FR ou moitié-moitié.
+- Trois tirages par langue, pour ne pas confondre l'effet de la langue avec le hasard du tirage.
+- Mêmes mesures que Q-E1. La comparaison principale est FR et mixte contre EN, item par item. Les IC portent sur les items ; la dispersion entre tirages se lit dans le tableau par tirage.
+- La partie AWQ attend l'essai en bf16 de Q-E1 (fonctionnement et durée).
