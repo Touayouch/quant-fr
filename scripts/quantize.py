@@ -47,7 +47,8 @@ def main() -> None:
         rows.append(dict(tok(text, add_special_tokens=False, truncation=True, max_length=args.max_len)))
 
     # Poids en RAM : llm-compressor ne place sur le GPU que la couche en cours.
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float16 if torch.cuda.is_available() else torch.float32)
+    # bf16 et pas fp16 : les dernières couches de Qwen3 débordent en fp16 pendant la recherche AWQ (Q0).
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16)
     target = dict(targets="Linear", scheme=args.scheme, ignore=["lm_head"])
     recipe = [GPTQModifier(**target)] if args.method == "gptq" else [AWQModifier(), QuantizationModifier(**target)]
 

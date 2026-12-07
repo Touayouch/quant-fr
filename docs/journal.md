@@ -18,3 +18,33 @@
 - 16 dialogues seulement : on teste la chaîne. Les taux d'accord de Q0 pour les modèles maison ne sont pas des résultats.
 
 **À vérifier plus tard :** Ministral-3-8B (modèle multimodal, recette à adapter), et le corpus C-EN standard.
+
+## Q0 — résultats (2026-12-07, `quant-fr-q0`, 48 min de session, 0,8 h de quota)
+
+| Test | Résultat | Débit FR / EN (batch 80, 1 T4) |
+|---|---|---|
+| Qwen3-4B fp16 | OK | 525 / 566 tok/s |
+| AWQ public | **OK** | 581 / 672 tok/s |
+| GPTQ public | **OK** | 584 / 686 tok/s |
+| GPTQ maison (format compressed-tensors, symétrique) | **OK**, 12 min, 2,65 Go | 577 / 665 tok/s |
+| AWQ maison, symétrique et asymétrique | **Échec** pendant la quantification | — |
+| GPTQ maison, Qwen3-8B | **OK** sur un seul T4, 16 min, 6,07 Go, pic GPU de 3,3 Go | 445 / 495 tok/s |
+
+- **Échec d'AWQ :** la recherche d'échelles ne trouve que des erreurs infinies à partir de la couche 30 (symétrique) ou 31 (asymétrique). Cause probable : débordement fp16. La quantification passe en bf16, à confirmer pendant Q-E1.
+- **Vitesse :** en batch 80 sur T4, le 4 bits ne va que 10 à 21 % plus vite que le fp16. Le gain principal est la mémoire : un 8B tient sur un seul T4.
+- **Le taux de réponses identiques ne suffit pas :** il est de 3 à 8 % pour tous les modèles 4 bits (256 tokens), car une seule différence fait diverger toute la suite. Il est remplacé par l'accord token par token, avec la réponse 16 bits imposée.
+
+## Q-E1 — versions 4 bits publiques (préparé le 2026-12-07, `quant-fr-qe1`)
+
+Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. Les items sont les mêmes en FR et en EN, les écarts sont appariés, avec des IC à 95 %.
+
+| Mesure | Données |
+|---|---|
+| Perte par token (nll) | WMT14 newstest, 300 blocs de 10 phrases |
+| Accord avec le 16 bits | MT-Bench, 80 réponses par langue |
+| Compréhension | Belebele, 900 questions |
+| Connaissances | Global-MMLU-Lite, 400 questions |
+| Traduction EN → FR (chrF) | WMT14, 300 extraits |
+
+- Aucune version AWQ ou GPTQ publique de Ministral-3-8B n'est apparue dans la recherche Hugging Face : il n'est pas dans Q-E1.
+- COLE et le résumé viendront avec les modèles finaux.

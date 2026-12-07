@@ -4,6 +4,7 @@ import pytest
 
 from quant_fr.agreement import agreement
 from quant_fr.calib import SHARD_DIRS, load_dialogues, select
+from quant_fr.stats import bootstrap, paired_deltas
 
 
 @pytest.fixture
@@ -42,3 +43,11 @@ def test_agreement():
 def test_agreement_needs_same_prompts():
     with pytest.raises(ValueError):
         agreement({"a": [1]}, {"b": [1]})
+
+
+def test_paired_stats():
+    d = paired_deltas({"a": 1.0, "b": 2.0}, {"b": 2.5, "a": 1.5})
+    assert d == {"a": 0.5, "b": 0.5}
+    assert bootstrap(list(d.values())) == (0.5, 0.5, 0.5)
+    mean, lo, hi = bootstrap([0.0, 1.0] * 50)
+    assert mean == 0.5 and 0.35 < lo < 0.5 < hi < 0.65

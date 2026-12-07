@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "method": "gptq",
+  "scheme": "W4A16",
+  "calib": "mix",
+  "n": 16,
+  "max_len": 512,
+  "seed": 0,
+  "data": "/kaggle/input",
+  "out": "/tmp/quant/gptq_sym",
+  "minutes": 11.7,
+  "llmcompressor": "0.12.0",
+  "torch": "2.11.0+cu130",
+  "gpu_peak_gb": 1.99,
+  "size_gb": 2.652
+}
