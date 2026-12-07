@@ -49,6 +49,17 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 - Aucune version AWQ ou GPTQ publique de Ministral-3-8B n'est apparue dans la recherche Hugging Face : il n'est pas dans Q-E1.
 - COLE et le résumé viendront avec les modèles finaux.
 
+**Résultats (66 min, aucune erreur ; tableau complet dans `results/qe1/summary.md`)**
+
+- **Pas de perte plus forte en français.** Sur 18 écarts FR − EN, aucun ne montre une perte significativement plus forte en français. Quatre vont significativement dans l'autre sens : accord GPTQ (4B et 8B) et nll en 8B (AWQ et GPTQ). Pour la nll, l'écart disparaît en proportion de la perte de départ (environ +2 % dans les deux langues).
+- **Perte réelle du 4 bits en français :** 5 à 7 % des tokens changent, la traduction perd 0,35 à 0,50 point de chrF, la nll augmente de 0,04 à 0,11.
+- **Belebele FR :** −1,6 point (4B) et −2,0 points (8B) avec GPTQ, rien de mesurable avec AWQ.
+- **Global-MMLU-Lite FR :** aucun écart mesurable, mais l'IC est large (environ ± 3 points).
+- **Limite :** ces résultats valent pour Qwen3 en 4 bits et pour ces tâches. Pas de correction pour tests multiples.
+- **AWQ maison en bf16 : réussi** en symétrique et en asymétrique (13 min avec 16 dialogues). La cause fp16 est donc très probable. La recherche d'échelles coûte environ 20 s par couche et devrait croître avec le nombre de dialogues : 128 dialogues demanderaient 1 h 30 environ.
+
+**Conséquence :** l'hypothèse « le 4 bits public abîme plus le français que l'anglais » n'est pas confirmée. Q-E2 dit si une calibration française réduit quand même la perte absolue. Sinon, parade prévue : 3 bits et tâches longues.
+
 ## Q-E2 — langue de calibration, partie GPTQ (préparé le 2026-12-07, `quant-fr-qe2-gptq`)
 
 - Qwen3-4B, GPTQ W4A16, bf16, 128 dialogues de 512 tokens au plus : EN, FR ou moitié-moitié.
