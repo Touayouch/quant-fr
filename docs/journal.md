@@ -87,3 +87,16 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 
 - **AWQ :** W4A16 asymétrique, EN, FR et mixte, 128 dialogues, 2 tirages.
 - **Q-E3 :** GPTQ FR + EN avec 32 et 512 dialogues (3 tirages) et 2 048 (1 tirage) ; 128 débuts d'articles Wikipédia (3 tirages). Le point à 128 dialogues vient de Q-E2.
+
+**Résultats AWQ (4 h 56, 6 modèles sur 6 ; tableau complet dans `results/qe2/summary_awq.md`)**
+
+- **AWQ dépend peu de la langue de calibration.** Par rapport à l'anglais seul, le mélange ne change la nll FR que de −0,004 et l'accord FR que de +0,3 pt (contre −0,046 et +1,3 pt avec GPTQ).
+- **GPTQ FR + EN reste devant AWQ FR + EN** sur l'accord (6,3 % de tokens FR changés contre 7,3 %) et sur Belebele FR (pas de perte mesurable contre −2,7 pts). La nll FR est équivalente, la nll EN est meilleure avec AWQ (+0,026 contre +0,040).
+- **Limites :** AWQ est asymétrique et GPTQ symétrique ; 2 tirages contre 3.
+- **Durée :** environ 88 min par modèle, contre 22 min avec GPTQ.
+- **Choix pour la suite : GPTQ, calibration FR + EN.**
+
+## Q-E4 — Qwen3-8B (lancé le 2026-12-08, `quant-fr-qe4-qwen8b`)
+
+- GPTQ, 128 dialogues, EN ou FR + EN, 2 tirages : l'effet mesuré sur le 4B existe-t-il aussi en 8B ?
+- Les modèles finaux seront refaits avec la taille retenue dans Q-E3.

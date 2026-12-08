@@ -1,6 +1,6 @@
 # QUANT-FR — Des LLM quantifiés qui ne perdent pas le français
 
-Projet open source qui suit EAGLE-FR. Statut : **Q0, Q-E1 et Q-E2 (GPTQ) terminés ; Q-E2 (AWQ) et Q-E3 en cours**. Suivi dans [docs/journal.md](docs/journal.md).
+Projet open source qui suit EAGLE-FR. Statut : **Q0, Q-E1 et Q-E2 terminés ; Q-E3 et Q-E4 en cours**. Suivi dans [docs/journal.md](docs/journal.md).
 
 ## 1. Le problème
 
