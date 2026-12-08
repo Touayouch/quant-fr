@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quant_fr.calib import select  # noqa: E402
+from quant_fr.calib import select, wikipedia  # noqa: E402
 
 
 def main() -> None:
@@ -22,6 +22,7 @@ def main() -> None:
     ap.add_argument("--method", choices=["gptq", "awq"], required=True)
     ap.add_argument("--scheme", default="W4A16", choices=["W4A16", "W4A16_ASYM"])
     ap.add_argument("--calib", choices=["fr", "en", "mix"], default="mix")
+    ap.add_argument("--source", choices=["dialogues", "wiki"], default="dialogues")
     ap.add_argument("--n", type=int, default=512)
     ap.add_argument("--max-len", type=int, default=512)
     ap.add_argument("--seed", type=int, default=0)
@@ -39,12 +40,13 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(args.model)
-    rows = []
-    for r in select(args.data, args.calib, args.n, args.seed):
-        text = tok.apply_chat_template(
+    if args.source == "wiki":
+        texts = wikipedia(args.calib, args.n, args.seed)
+    else:
+        texts = [tok.apply_chat_template(
             [{"role": "user", "content": r["prompt"]}, {"role": "assistant", "content": r["response"]}],
-            tokenize=False, enable_thinking=False)
-        rows.append(dict(tok(text, add_special_tokens=False, truncation=True, max_length=args.max_len)))
+            tokenize=False, enable_thinking=False) for r in select(args.data, args.calib, args.n, args.seed)]
+    rows = [dict(tok(t, add_special_tokens=False, truncation=True, max_length=args.max_len)) for t in texts]
 
     # Poids en RAM : llm-compressor ne place sur le GPU que la couche en cours.
     # bf16 et pas fp16 : les dernières couches de Qwen3 débordent en fp16 pendant la recherche AWQ (Q0).
@@ -60,7 +62,7 @@ def main() -> None:
     tok.save_pretrained(args.out)
 
     info = vars(args) | {
-        "minutes": round(minutes, 1), "llmcompressor": llmcompressor.__version__, "torch": torch.__version__,
+        "minutes": round(minutes, 1), "calib_tokens": sum(len(r["input_ids"]) for r in rows), "llmcompressor": llmcompressor.__version__, "torch": torch.__version__,
         "gpu_peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if torch.cuda.is_available() else None,
         "size_gb": round(sum(f.stat().st_size for f in Path(args.out).glob("*.safetensors")) / 1e9, 3),
     }

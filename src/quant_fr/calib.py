@@ -6,6 +6,8 @@ import json
 import random
 from pathlib import Path
 
+WIKI_REVISION = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+WIKI_SHARDS = {"fr": 17, "en": 41}
 SHARD_DIRS = {"fr": "qwen3_4b_fr_all", "en": "qwen3_4b_en"}
 
 
@@ -38,3 +40,30 @@ def select(root: str | Path, kind: str, n: int, seed: int = 0) -> list[dict]:
             raise ValueError(f"{len(rows)} dialogues {lang}, {per_lang} demandés")
         picked.append(rows[:per_lang])
     return [r for group in zip(*picked) for r in group]
+
+
+def wikipedia(kind: str, n: int, seed: int = 0) -> list[str]:
+    """n débuts d'articles Wikipédia (2 000 caractères au moins), pour comparer aux dialogues."""
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+
+    langs = ["fr", "en"] if kind == "mix" else [kind]
+    if n % len(langs):
+        raise ValueError("n doit être pair pour un mélange")
+    picked = []
+    for lang in langs:
+        rng = random.Random(f"{seed}-{lang}")
+        shard = f"20231101.{lang}/train-{rng.randrange(WIKI_SHARDS[lang]):05d}-of-{WIKI_SHARDS[lang]:05d}.parquet"
+        path = hf_hub_download("wikimedia/wikipedia", shard, repo_type="dataset", revision=WIKI_REVISION)
+        texts = pq.ParquetFile(path).read(columns=["text"])["text"]
+        rows = []
+        for i in rng.sample(range(len(texts)), len(texts)):
+            if len(rows) == n // len(langs):
+                break
+            text = texts[i].as_py()
+            if len(text) >= 2000:
+                rows.append(text)
+        if len(rows) < n // len(langs):
+            raise ValueError(f"pas assez d'articles dans {shard}")
+        picked.append(rows)
+    return [t for group in zip(*picked) for t in group]

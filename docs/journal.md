@@ -66,3 +66,24 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 - Trois tirages par langue, pour ne pas confondre l'effet de la langue avec le hasard du tirage.
 - Mêmes mesures que Q-E1. La comparaison principale est FR et mixte contre EN, item par item. Les IC portent sur les items ; la dispersion entre tirages se lit dans le tableau par tirage.
 - La partie AWQ attend l'essai en bf16 de Q-E1 (fonctionnement et durée).
+
+**Résultats GPTQ (2 h 47, 9 modèles sur 9 ; tableau complet dans `results/qe2/summary_gptq.md`)**
+
+Écart avec le 16 bits, moyenne de 3 tirages :
+
+| Calibration | nll FR | nll EN | accord FR | accord EN | chrF |
+|---|---|---|---|---|---|
+| EN | +0,082 | +0,042 | −7,5 pts | −6,8 pts | −0,68 |
+| FR | +0,037 | +0,068 | −6,1 pts | −7,3 pts | −0,41 |
+| **FR + EN** | **+0,037** | **+0,040** | **−6,3 pts** | **−6,6 pts** | **−0,45** |
+
+- **La langue de calibration compte.** Par rapport à l'anglais seul, le mélange divise par 2,3 la hausse de nll en français et réduit de 17 % les tokens changés (IC à 95 % sans zéro), sans coût mesurable en anglais. Le sens est le même pour les trois tirages.
+- **Le français seul** aide autant le français, mais coûte en anglais. Recette retenue : **FR + EN**.
+- **Tâches :** les écarts entre calibrations sur Belebele, Global-MMLU-Lite et chrF restent dans le bruit, ou tout juste en dehors (MMLU FR, calibration FR : +2,5 pts [+0,2 ; +4,7]).
+- **Contre la version GPTQ publique (en français) :** accord +0,8 pt, Belebele +1,8 pt [+0,4 ; +3,2], nll, MMLU et chrF équivalents. La recette de cette version n'est pas connue en détail : l'écart ne vient pas forcément de la langue. Les réponses EN de référence diffèrent un peu entre Q-E1 et Q-E2 (66 identiques sur 80) : l'accord EN n'est pas comparé.
+- Références 16 bits figées dans `results/qe2/ref.json` pour toute la suite.
+
+## Q-E2 AWQ et Q-E3 (lancés le 2026-12-08, `quant-fr-qe2-awq` et `quant-fr-qe3`)
+
+- **AWQ :** W4A16 asymétrique, EN, FR et mixte, 128 dialogues, 2 tirages.
+- **Q-E3 :** GPTQ FR + EN avec 32 et 512 dialogues (3 tirages) et 2 048 (1 tirage) ; 128 débuts d'articles Wikipédia (3 tirages). Le point à 128 dialogues vient de Q-E2.
