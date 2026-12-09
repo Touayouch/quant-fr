@@ -37,7 +37,7 @@ def main() -> None:
     from llmcompressor.modifiers.gptq import GPTQModifier
     from llmcompressor.modifiers.quantization import QuantizationModifier
     from llmcompressor.modifiers.transform.awq import AWQModifier
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(args.model)
     if args.source == "wiki":
@@ -50,9 +50,13 @@ def main() -> None:
 
     # Poids en RAM : llm-compressor ne place sur le GPU que la couche en cours.
     # bf16 et pas fp16 : les dernières couches de Qwen3 débordent en fp16 pendant la recherche AWQ (Q0).
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16)
-    target = dict(targets="Linear", scheme=args.scheme, ignore=["lm_head"])
-    recipe = [GPTQModifier(**target)] if args.method == "gptq" else [AWQModifier(), QuantizationModifier(**target)]
+    # Modèle multimodal (Ministral 3) : seule la partie texte est quantifiée, la partie image reste en 16 bits.
+    multimodal = hasattr(AutoConfig.from_pretrained(args.model), "vision_config")
+    auto = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
+    model = auto.from_pretrained(args.model, dtype=torch.bfloat16)
+    ignore = ["re:.*lm_head", "re:.*vision_tower.*", "re:.*multi_modal_projector.*"] if multimodal else ["lm_head"]
+    target = dict(targets="Linear", scheme=args.scheme, ignore=ignore)
+    recipe = [GPTQModifier(**target)] if args.method == "gptq" else [AWQModifier(ignore=ignore), QuantizationModifier(**target)]
 
     t0 = time.time()
     oneshot(model=model, processor=tok, dataset=Dataset.from_list(rows), recipe=recipe, max_seq_length=args.max_len,

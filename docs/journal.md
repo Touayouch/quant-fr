@@ -100,3 +100,29 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 
 - GPTQ, 128 dialogues, EN ou FR + EN, 2 tirages : l'effet mesuré sur le 4B existe-t-il aussi en 8B ?
 - Les modèles finaux seront refaits avec la taille retenue dans Q-E3.
+
+**Résultats Qwen3-8B (2 h 41, 4 modèles sur 4 ; `results/qe4/summary_qwen8b.md`)**
+
+- **L'effet se retrouve en 8B.** Par rapport à l'anglais seul, FR + EN baisse la nll FR de 0,027 et réduit les tokens FR changés de 0,9 pt (IC sans zéro), sans coût en anglais (nll EN −0,008).
+- **Contre la version GPTQ publique :** accord +0,6 pt en FR et +1,1 pt en EN, Belebele EN +3,1 pts, Belebele FR +1,4 pt [−0,1 ; +2,9]. nll FR, MMLU et chrF équivalents.
+- Durée : 35 min par modèle (128 dialogues), pic GPU 3,3 Go, 6,07 Go sur disque.
+
+## Q-E3 — taille et type des textes de calibration (2026-12-09, `quant-fr-qe3`)
+
+**Résultats (4 h 29, 10 modèles sur 10 ; `results/qe3/summary.md`)** — GPTQ FR + EN sur Qwen3-4B, écart avec 128 dialogues (Q-E2) :
+
+| Calibration | Tirages | Durée | nll FR | accord FR | accord EN |
+|---|---|---|---|---|---|
+| 32 dialogues | 3 | 13 min | +0,024 | −0,9 pt | −1,2 pt |
+| **512 dialogues** | 3 | 51 min | −0,003 | **+0,5 pt** | +0,4 pt |
+| 2 048 dialogues | 1 | 169 min | +0,000 | +0,6 pt | +0,4 pt |
+| 128 articles Wikipédia | 3 | 21 min | −0,005 | **−1,2 pt** | **−2,0 pts** |
+
+- **Taille :** 32 dialogues ne suffisent pas. Au-delà de 128, le gain est faible, et nul entre 512 et 2 048 (un seul tirage à 2 048).
+- **Type :** Wikipédia donne une nll un peu meilleure sur la presse, mais garde moins bien les réponses du modèle (accord). Pour un modèle de chat, les dialogues régénérés par le modèle sont meilleurs.
+- **Recette retenue : GPTQ W4A16, 512 dialogues FR + EN.**
+
+## Modèles finaux Qwen3 et Q-E4 Ministral (lancés le 2026-12-09, `quant-fr-final-qwen`, `quant-fr-qe4-ministral`)
+
+- Qwen3-4B et Qwen3-8B avec la recette retenue, modèles gardés dans la sortie Kaggle (privée).
+- Ministral-3-8B (version BF16, multimodale) : seule la partie texte est quantifiée. Essai de la chaîne (16 bits sur 2 GPU), puis EN contre FR + EN avec 128 dialogues. Les dialogues de calibration viennent de Qwen3-4B, pas de Ministral.

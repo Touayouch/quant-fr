@@ -1,6 +1,8 @@
 # Fonctions communes aux calculs Kaggle (2 x T4), Qwen3-4B par défaut. À charger avec « source ».
 # Réponses 16 bits de référence figées (4B : results/qe2/ref.json) : toutes les expériences sont comparables.
 # QUANT_LOCK=1 : une seule quantification à la fois (deux modèles 8B ne tiennent pas ensemble en RAM).
+# KEEP=1 : les modèles quantifiés sont gardés dans /kaggle/working/models. EVAL_OPTS : options de plus pour evaluate.py.
+# Un nom « sous-dossier/nom » range les scores dans $R/sous-dossier (avec sa propre référence, voir add_ref).
 MODEL=${MODEL:-Qwen/Qwen3-4B}
 LOG=/kaggle/working/logs
 export HF_HOME=/tmp/hf UV_HTTP_TIMEOUT=300
@@ -20,30 +22,41 @@ setup() { # dossier de résultats, fichier de référence
   echo "=> installations finies à ${SECONDS} s"
 }
 
+add_ref() { # sous-dossier fichier
+  mkdir -p "$R/$1/info"
+  cp "$2" "$R/$1/ref.json"
+}
+
 worker() { # gpu secondes ; lit JOBS : une ligne « nom options de quantize.py » par modèle
   export CUDA_VISIBLE_DEVICES=$1
-  local limit=$2 name opts rc lock=()
+  local limit=$2 name opts rc dir key lock=()
   [ -z "${QUANT_LOCK:-}" ] || lock=(flock /tmp/quant.lock)
   while read -r name opts; do
     [ -n "$name" ] || continue
-    mkdir "/tmp/claims/$name" 2>/dev/null || continue # déjà pris par l'autre GPU
+    key=${name//\//_}
+    dir=$R; [[ $name == */* ]] && dir=$R/${name%/*}
+    mkdir "/tmp/claims/$key" 2>/dev/null || continue # déjà pris par l'autre GPU
     [ $SECONDS -lt "$limit" ] || { echo "=> $name : non lancé (limite de temps)"; continue; }
     # shellcheck disable=SC2086
     "${lock[@]}" timeout 240m /tmp/quant_env/bin/python scripts/quantize.py --model "$MODEL" $opts --data /kaggle/input \
-      --out "/tmp/quant/$name" > "$LOG/quant_$name.txt" 2>&1 < /dev/null
+      --out "/tmp/quant/$key" > "$LOG/quant_$key.txt" 2>&1 < /dev/null
     rc=$?
     echo "=> quantification $name : code $rc à ${SECONDS} s"
     if [ $rc -eq 0 ]; then
-      cp "/tmp/quant/$name/quant_info.json" "$R/info/$name.json"
-      timeout 50m /tmp/vllm_env/bin/python scripts/evaluate.py --name "$name" --model "/tmp/quant/$name" --out "$R" \
-        > "$LOG/eval_$name.txt" 2>&1 < /dev/null
+      mkdir -p "$dir/info" && cp "/tmp/quant/$key/quant_info.json" "$dir/info/${name##*/}.json"
+      # shellcheck disable=SC2086
+      timeout 50m /tmp/vllm_env/bin/python scripts/evaluate.py --name "${name##*/}" --model "/tmp/quant/$key" --out "$dir" \
+        ${EVAL_OPTS:-} > "$LOG/eval_$key.txt" 2>&1 < /dev/null
       rc=$?
-      grep -h "=>" "$LOG/eval_$name.txt"
+      grep -h "=>" "$LOG/eval_$key.txt"
       echo "=> évaluation $name : code $rc à ${SECONDS} s"
     else
-      tail -c 2000 "$LOG/quant_$name.txt"
+      tail -c 2000 "$LOG/quant_$key.txt"
     fi
-    rm -rf "/tmp/quant/$name"
+    if [ -n "${KEEP:-}" ] && [ $rc -eq 0 ]; then
+      mkdir -p /kaggle/working/models && mv "/tmp/quant/$key" "/kaggle/working/models/$key"
+    fi
+    rm -rf "/tmp/quant/$key"
   done <<< "$JOBS"
 }
 

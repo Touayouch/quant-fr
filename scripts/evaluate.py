@@ -33,6 +33,8 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--write-ref", action="store_true")
     ap.add_argument("--tp", type=int, default=1)
+    ap.add_argument("--tokenizer-mode", default="auto", help="hf pour les modèles Mistral : on utilise leur modèle de chat Jinja")
+    ap.add_argument("--text-only", action="store_true", help="modèle multimodal : pas de mémoire réservée aux images")
     ap.add_argument("--limit", type=int, help="petit test : nombre d'items par jeu")
     args = ap.parse_args()
 
@@ -44,11 +46,12 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ref_path = out / "ref.json"
-    res: dict = {"name": args.name, "model": args.model, "revision": args.revision, "vllm": vllm.__version__,
+    res: dict = {"name": args.name, "model": args.model, "revision": args.revision, "tokenizer_mode": args.tokenizer_mode, "vllm": vllm.__version__,
                  "torch": torch.__version__, "datasets": evalsets.REVISIONS, "scores": {}, "errors": {}}
     # Petits lots : les logprobs de prompt demandent une ligne de 151k valeurs par token.
     llm = LLM(model=args.model, revision=args.revision, dtype="float16", max_model_len=4096, max_num_batched_tokens=2048,
-              gpu_memory_utilization=0.75, tensor_parallel_size=args.tp, seed=0)
+              gpu_memory_utilization=0.75, tensor_parallel_size=args.tp, seed=0, tokenizer_mode=args.tokenizer_mode,
+              **({"limit_mm_per_prompt": {"image": 0}} if args.text_only else {}))
     tok = llm.get_tokenizer()
 
     def cut(d: dict) -> dict:
