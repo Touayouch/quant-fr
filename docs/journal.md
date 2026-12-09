@@ -142,3 +142,15 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 **Ministral v1 : calibration ratée.** Le modèle de chat de Ministral ajoute un message système par défaut d'environ 2 400 caractères. Tronqués à 512 tokens, les 128 textes de calibration ne contenaient que ce message : les modèles EN et FR + EN sont identiques (mêmes scores à la 4e décimale). Ils perdent plus que les Qwen3 (10,5 % de tokens FR changés). Le 16 bits de la v1 reste valable (Belebele FR 0,903, MMLU FR 0,683, chrF 63,4) : il sert de référence.
 
 **Correction :** le début commun à tous les textes de calibration est retiré s'il dépasse 64 tokens (`drop_shared_prefix`). Rien ne change pour Qwen3. Relance : `quant-fr-qe4-ministral` v2.
+
+**Ministral v2 (1 h 39 ; `results/qe4/summary_ministral.md`)** — 1 tirage par calibration, 128 dialogues :
+
+- La correction marche : les deux calibrations donnent des modèles différents, et la perte baisse nettement (6,9 % de tokens FR changés contre 10,5 % en v1).
+- **FR + EN contre EN :** nll FR −0,006, accord FR +0,8 pt. Même sens que pour Qwen3.
+- **Calibré en anglais, Ministral perd plus en français qu'en anglais** (accord : −1,1 pt de plus, IC sans zéro). C'est le premier modèle de l'étude où le français souffre plus. Le mélange réduit cet écart à −0,5 pt [−1,1 ; +0,1].
+- Belebele, MMLU et chrF : pas d'écart mesurable avec le 16 bits.
+- Limite : un seul tirage par calibration.
+
+## Modèle final Ministral (lancé le 2026-12-09, `quant-fr-final-ministral`)
+
+GPTQ W4A16, 512 dialogues FR + EN, modèle gardé dans la sortie privée du kernel.
