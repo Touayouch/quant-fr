@@ -126,3 +126,19 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 
 - Qwen3-4B et Qwen3-8B avec la recette retenue, modèles gardés dans la sortie Kaggle (privée).
 - Ministral-3-8B (version BF16, multimodale) : seule la partie texte est quantifiée. Essai de la chaîne (16 bits sur 2 GPU), puis EN contre FR + EN avec 128 dialogues. Les dialogues de calibration viennent de Qwen3-4B, pas de Ministral.
+
+**Modèles finaux Qwen3 (2 h 43 ; `results/final/`)** — GPTQ W4A16, 512 dialogues FR + EN, gardés dans la sortie privée du kernel :
+
+| Qwen3-8B, écart avec le 16 bits | nll FR | nll EN | tokens FR changés | tokens EN changés | Belebele FR | chrF |
+|---|---|---|---|---|---|---|
+| GPTQ public | +0,038 | +0,050 | 6,0 % | 6,9 % | −2,0 pts | −0,46 |
+| AWQ public | +0,048 | +0,062 | 5,5 % | 5,8 % | +1,3 pt | −0,35 |
+| **QUANT-FR** | **+0,034** | **+0,044** | **5,0 %** | **5,3 %** | −0,2 pt | **−0,16** |
+
+- Contre GPTQ public : accord +1,0 pt FR et +1,6 pt EN, nll FR −0,004 (IC sans zéro). Contre AWQ public : accord +0,5 pt FR et EN, nll FR −0,014.
+- Qwen3-4B : nll FR +0,035, 5,5 % de tokens FR changés (7,1 % pour GPTQ public, 7,4 % pour AWQ public, Q-E1).
+- Durées : 88 min (8B) et 54 min (4B). Tailles : 6,07 Go et 2,65 Go.
+
+**Ministral v1 : calibration ratée.** Le modèle de chat de Ministral ajoute un message système par défaut d'environ 2 400 caractères. Tronqués à 512 tokens, les 128 textes de calibration ne contenaient que ce message : les modèles EN et FR + EN sont identiques (mêmes scores à la 4e décimale). Ils perdent plus que les Qwen3 (10,5 % de tokens FR changés). Le 16 bits de la v1 reste valable (Belebele FR 0,903, MMLU FR 0,683, chrF 63,4) : il sert de référence.
+
+**Correction :** le début commun à tous les textes de calibration est retiré s'il dépasse 64 tokens (`drop_shared_prefix`). Rien ne change pour Qwen3. Relance : `quant-fr-qe4-ministral` v2.

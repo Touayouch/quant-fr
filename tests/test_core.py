@@ -3,7 +3,7 @@ import json
 import pytest
 
 from quant_fr.agreement import agreement
-from quant_fr.calib import SHARD_DIRS, load_dialogues, select
+from quant_fr.calib import SHARD_DIRS, drop_shared_prefix, load_dialogues, select
 from quant_fr.stats import bootstrap, merge_seeds, paired_deltas
 
 
@@ -57,3 +57,10 @@ def test_merge_seeds():
     runs = {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g_s0": {"nll": {"fr": {"a": 1.0}}, "mmlu": {"fr": {"a": 1.0}}},
             "g_s1": {"nll": {"fr": {"a": 3.0}}}}
     assert merge_seeds(runs) == {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g": {"nll": {"fr": {"a": 2.0}}}}
+
+
+def test_drop_shared_prefix():
+    system = list(range(100))
+    assert drop_shared_prefix([system + [1, 2], system + [3]]) == [[0, 1, 2], [0, 3]]
+    short = [[7, 7, 1], [7, 7, 2]]
+    assert drop_shared_prefix(short) == short

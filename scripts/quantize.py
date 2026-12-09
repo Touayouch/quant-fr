@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quant_fr.calib import select, wikipedia  # noqa: E402
+from quant_fr.calib import drop_shared_prefix, select, wikipedia  # noqa: E402
 
 
 def main() -> None:
@@ -46,7 +46,8 @@ def main() -> None:
         texts = [tok.apply_chat_template(
             [{"role": "user", "content": r["prompt"]}, {"role": "assistant", "content": r["response"]}],
             tokenize=False, enable_thinking=False) for r in select(args.data, args.calib, args.n, args.seed)]
-    rows = [dict(tok(t, add_special_tokens=False, truncation=True, max_length=args.max_len)) for t in texts]
+    ids = drop_shared_prefix([tok(t, add_special_tokens=False)["input_ids"] for t in texts])
+    rows = [{"input_ids": x[: args.max_len], "attention_mask": [1] * min(len(x), args.max_len)} for x in ids]
 
     # Poids en RAM : llm-compressor ne place sur le GPU que la couche en cours.
     # bf16 et pas fp16 : les dernières couches de Qwen3 débordent en fp16 pendant la recherche AWQ (Q0).

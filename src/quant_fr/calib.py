@@ -67,3 +67,19 @@ def wikipedia(kind: str, n: int, seed: int = 0) -> list[str]:
             raise ValueError(f"pas assez d'articles dans {shard}")
         picked.append(rows)
     return [t for group in zip(*picked) for t in group]
+
+
+def drop_shared_prefix(rows: list[list[int]], keep: int = 1, min_len: int = 64) -> list[list[int]]:
+    """Retire le début commun à tous les exemples s'il dépasse min_len tokens, en gardant ses `keep` premiers.
+
+    Certains modèles de chat (Ministral 3) ajoutent un long message système par défaut : sans cela,
+    la calibration tronquée ne verrait que ce message, le même pour tous les exemples.
+    """
+    if len(rows) < 2:
+        return rows
+    n = 0
+    for column in zip(*rows):
+        if any(t != column[0] for t in column):
+            break
+        n += 1
+    return rows if n <= min_len else [r[:keep] + r[n:] for r in rows]
