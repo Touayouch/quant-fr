@@ -168,6 +168,18 @@ Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message syst
 ## Produit v0.2 (2026-12-10)
 
 - `quant_fr.serve` : lance vLLM avec les réglages de chaque modèle (fp16, raisonnement de Qwen3 coupé par défaut, Ministral en texte seul, clé d'API par variable d'environnement).
-- `Dockerfile` et `deploy/` : image basée sur `vllm/vllm-openai:v0.34.0`, docker compose avec Prometheus et Grafana (tableau de bord fourni). L'image n'a pas encore été construite : Docker n'est pas accessible sur la machine de développement.
+- `Dockerfile` et `deploy/` : image basée sur `vllm/vllm-openai:v0.34.0`, docker compose avec Prometheus et Grafana (tableau de bord fourni). L'image est construite et vérifiée par GitHub Actions (`.github/workflows/docker.yml`) : commande du serveur pour les trois modèles, refus sans clé d'API, options reconnues par vLLM 0.34. Elle n'est pas publiée.
 - `scripts/check_api.py` (vérification d'une installation) et `scripts/load_test.py` (capacité d'une machine). Tests sans GPU avec un faux serveur, plus une intégration continue GitHub.
 - Vérification réelle sur Kaggle, sans Docker : `quant-fr-product-check` (Qwen3-8B et Ministral-8B, modèles finaux montés depuis les sorties des kernels).
+
+**Incidents (2026-12-10) :**
+
+- `quant-fr-product-check` v1 n'a jamais fini : le `wait` final attendait aussi les deux serveurs vLLM, qui ne s'arrêtent pas. Le kernel a tourné environ 11 h, jusqu'à épuiser le quota GPU de la semaine (39 h comptées sur 30). Arrêté en poussant une petite version sans GPU ; ses résultats sont perdus. **Correction :** le script n'attend que les deux vérifications, chacune limitée à 75 min, puis arrête les serveurs. Relance le 12/12.
+- Construire l'image en local a rempli le disque de la machine de développement (image de base vLLM d'environ 35 Go). Données Docker effacées. **Règle :** l'image se construit sur GitHub Actions, pas en local.
+
+## Préparé pour la semaine du 12/12 (sans GPU)
+
+- **Q-E5** (`scripts/speed.py`, `scripts/kaggle_qe5.sh`) : Qwen3-4B en 16 bits et QUANT-FR 4 bits, chacun avec et sans le drafter EAGLE-FR E4b (dataset privé `quant-fr-drafter-e4b`). MT-Bench 1er tour, 40 questions par langue, batch 1, 8 et 32, k = 3, mêmes réglages que le §3.7 d'EAGLE-FR. Mesures : tokens/s, τ, et sortie identique avec et sans drafter.
+- **Tests métier** (`src/quant_fr/business.py`, `scripts/business_eval.py`, `scripts/kaggle_business.sh`) : cas générés avec une graine fixe, réponses connues, aucune fuite possible dans l'entraînement. Extraction JSON (60 courriels et factures), questions sur un règlement interne (60, dont 12 sans réponse dans le document), appel d'outil (40, 4 outils), information dans un long texte (72, de 2 000 à 6 500 tokens). Pour chaque modèle : 16 bits, 4 bits public (AWQ) et QUANT-FR, écarts appariés avec IC à 95 %.
+- **Test de charge complet** (`scripts/kaggle_loadtest.sh`, `scripts/capacity.py`) : un T4 par modèle, 1 à 64 utilisateurs, usages chat et RAG (documents d'environ 2 000 tokens). Capacité = utilisateurs servis avec un 1er token en moins de 2 s (p95) et au moins 10 tokens/s pour 90 % d'entre eux. Qwen3-4B en 16 bits sert de comparaison.
+- **Fiches des modèles** (`model_cards/`) : résultats, fabrication, utilisation, limites.
