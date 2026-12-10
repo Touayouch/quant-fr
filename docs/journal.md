@@ -154,3 +154,13 @@ Qwen3-4B et Qwen3-8B : fp16, AWQ officiel, GPTQ (JunHowie), révisions figées. 
 ## Modèle final Ministral (lancé le 2026-12-09, `quant-fr-final-ministral`)
 
 GPTQ W4A16, 512 dialogues FR + EN, modèle gardé dans la sortie privée du kernel.
+
+**Résultats (2 h 09 ; `results/final/summary_ministral_8b.md`)** — 102 min de quantification, 6,83 Go :
+
+- nll FR +0,026 (contre +0,038 pour EN-128), 6,8 % de tokens FR changés (7,7 %), Belebele, MMLU et chrF sans écart mesurable avec le 16 bits.
+- La perte reste un peu plus forte en français qu'en anglais pour l'accord (−0,7 pt [−1,3 ; −0,1]).
+- Pas de version 4 bits publique de Ministral à comparer.
+
+## Bilan de la phase recherche (2026-12-10)
+
+Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message système par défaut retiré. Trois modèles finaux (Qwen3-4B, Qwen3-8B, Ministral-3-8B), gardés en privé dans les sorties Kaggle. Reste : produit, tests métier, Q-E5 (EAGLE-FR), test de charge.
