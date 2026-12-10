@@ -54,6 +54,9 @@ PY
 # KERNEL_SOURCES="abrahila/a abrahila/b" : sorties d'autres kernels à monter dans /kaggle/input (modèles finaux).
 KSRC=""
 for k in ${KERNEL_SOURCES:-}; do KSRC="${KSRC:+$KSRC, }\"$k\""; done
+# EXTRA_DATASETS="abrahila/x" : datasets privés de plus (ex. le drafter EAGLE-FR pour Q-E5).
+DSRC="\"$DS\", \"$CALIB\""
+for d in ${EXTRA_DATASETS:-}; do DSRC="$DSRC, \"$d\""; done
 cat > "$WORK/kernel/kernel-metadata.json" <<JSON
 {
   "id": "$USER_NAME/$SLUG",
@@ -64,7 +67,7 @@ cat > "$WORK/kernel/kernel-metadata.json" <<JSON
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": true,
-  "dataset_sources": ["$DS", "$CALIB"],
+  "dataset_sources": [$DSRC],
   "competition_sources": [],
   "kernel_sources": [$KSRC]
 }
