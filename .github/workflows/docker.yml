@@ -1,0 +1,38 @@
+name: docker
+# Construit l'image et vérifie qu'elle démarre la bonne commande (sans GPU, sans publier l'image).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, pyproject.toml, src/quant_fr/serve.py, .github/workflows/docker.yml]
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Libérer de la place (image de base vLLM volumineuse)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Construire
+        run: docker build -t quant-fr:ci .
+      - name: Commande du serveur dans l'image
+        run: |
+          for p in qwen3-4b qwen3-8b ministral-8b; do
+            docker run --rm -e QUANT_FR_PROFILE=$p -e QUANT_FR_API_KEY=test quant-fr:ci --dry-run
+          done
+      - name: Refus sans clé d'API
+        run: |
+          if docker run --rm quant-fr:ci --dry-run; then echo "aurait dû échouer"; exit 1; fi
+      - name: Options acceptées par vLLM
+        run: |
+          docker run --rm --entrypoint vllm quant-fr:ci serve --help=all > help.txt 2>&1 || true
+          for opt in --served-model-name --dtype --max-model-len --gpu-memory-utilization --tensor-parallel-size \
+                     --reasoning-parser --default-chat-template-kwargs --tokenizer-mode --limit-mm-per-prompt; do
+            grep -q -- "$opt" help.txt || { echo "option inconnue : $opt"; tail -n 30 help.txt; exit 1; }
+          done
+          echo "toutes les options sont reconnues"
+      - name: Taille de l'image
+        run: docker image ls quant-fr:ci
