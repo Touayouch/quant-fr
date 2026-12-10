@@ -164,3 +164,10 @@ GPTQ W4A16, 512 dialogues FR + EN, modèle gardé dans la sortie privée du kern
 ## Bilan de la phase recherche (2026-12-10)
 
 Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message système par défaut retiré. Trois modèles finaux (Qwen3-4B, Qwen3-8B, Ministral-3-8B), gardés en privé dans les sorties Kaggle. Reste : produit, tests métier, Q-E5 (EAGLE-FR), test de charge.
+
+## Produit v0.2 (2026-12-10)
+
+- `quant_fr.serve` : lance vLLM avec les réglages de chaque modèle (fp16, raisonnement de Qwen3 coupé par défaut, Ministral en texte seul, clé d'API par variable d'environnement).
+- `Dockerfile` et `deploy/` : image basée sur `vllm/vllm-openai:v0.34.0`, docker compose avec Prometheus et Grafana (tableau de bord fourni). L'image n'a pas encore été construite : Docker n'est pas accessible sur la machine de développement.
+- `scripts/check_api.py` (vérification d'une installation) et `scripts/load_test.py` (capacité d'une machine). Tests sans GPU avec un faux serveur, plus une intégration continue GitHub.
+- Vérification réelle sur Kaggle, sans Docker : `quant-fr-product-check` (Qwen3-8B et Ministral-8B, modèles finaux montés depuis les sorties des kernels).

@@ -51,6 +51,9 @@ assert hits, "code introuvable"
 shutil.copytree(hits[0], "/tmp/quant-fr")
 subprocess.run(["bash", "$JOB"], cwd="/tmp/quant-fr", check=True)
 PY
+# KERNEL_SOURCES="abrahila/a abrahila/b" : sorties d'autres kernels à monter dans /kaggle/input (modèles finaux).
+KSRC=""
+for k in ${KERNEL_SOURCES:-}; do KSRC="${KSRC:+$KSRC, }\"$k\""; done
 cat > "$WORK/kernel/kernel-metadata.json" <<JSON
 {
   "id": "$USER_NAME/$SLUG",
@@ -63,7 +66,7 @@ cat > "$WORK/kernel/kernel-metadata.json" <<JSON
   "enable_internet": true,
   "dataset_sources": ["$DS", "$CALIB"],
   "competition_sources": [],
-  "kernel_sources": []
+  "kernel_sources": [$KSRC]
 }
 JSON
 "$KAGGLE" kernels push -p "$WORK/kernel" --accelerator NvidiaTeslaT4

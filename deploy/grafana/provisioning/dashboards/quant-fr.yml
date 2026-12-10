@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: quant-fr
+    folder: QUANT-FR
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quant-fr"
-version = "0.1.0"
+version = "0.2.0"
 description = "LLM quantifiés en 4 bits et calibrés pour le français : recettes et mesures."
 readme = "readme.md"
 license = "Apache-2.0"
@@ -13,7 +13,8 @@ dependencies = []
 
 [project.optional-dependencies]
 quant = ["torch==2.11.0", "llmcompressor==0.12.0"]
-dev = ["pytest", "kaggle", "six"]
+client = ["httpx>=0.27"]
+dev = ["pytest", "httpx>=0.27", "kaggle", "six"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

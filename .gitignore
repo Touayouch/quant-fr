@@ -50,3 +50,6 @@ Thumbs.db
 
 # Sorties brutes téléchargées depuis Kaggle
 results/kaggle/
+deploy/.env
+deploy/models/
+!.env.example

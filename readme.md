@@ -2,6 +2,10 @@
 
 Projet open source qui suit EAGLE-FR. Statut : **phase recherche terminée (Q0 à Q-E4, trois modèles finaux) ; produit et Q-E5 à venir**. Suivi dans [docs/journal.md](docs/journal.md).
 
+## Utiliser les modèles
+
+Un serveur prêt à installer (Docker, API compatible OpenAI, supervision Prometheus et Grafana) est décrit dans [docs/deploiement.md](docs/deploiement.md). Pour vérifier une installation, utilisez `scripts/check_api.py`, et pour mesurer la capacité d'une machine, `scripts/load_test.py`.
+
 ## 1. Le problème
 
 Quantifier un LLM en 4 bits (AWQ, GPTQ) divise par 3 à 4 la mémoire nécessaire et le coût de service. C'est ce que font la plupart des entreprises qui hébergent leur propre modèle.

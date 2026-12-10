@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest "httpx>=0.27"
+      - run: python -m pytest -q
+      - name: Commande du serveur pour chaque modèle
+        run: |
+          for p in qwen3-4b qwen3-8b ministral-8b; do
+            QUANT_FR_PROFILE=$p QUANT_FR_API_KEY=test PYTHONPATH=src python -m quant_fr.serve --dry-run
+          done
+      - name: Fichiers de déploiement
+        run: |
+          python -c "import json; json.load(open('deploy/grafana/dashboards/quant-fr.json'))"
+          cp deploy/.env.example deploy/.env && docker compose -f deploy/docker-compose.yml config -q
+      - run: bash -n scripts/*.sh
