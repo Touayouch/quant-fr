@@ -34,8 +34,12 @@ check() { # profil port niveaux...
 }
 start qwen3-8b 0 8000 qwen3_8b_gptq_mix_n512
 start ministral-8b 1 8001 ministral_8b_gptq_mix_n512
-check qwen3-8b 8000 1 8 32 &
-check ministral-8b 8001 1 8 32 &
-wait
+# Attendre seulement les vérifications : un simple « wait » attendrait aussi les serveurs, qui ne s'arrêtent jamais.
+timeout 75m bash -c "$(declare -f ready check); KEY=$KEY R=$R LOG=$LOG; check qwen3-8b 8000 1 8 32" &
+c1=$!
+timeout 75m bash -c "$(declare -f ready check); KEY=$KEY R=$R LOG=$LOG; check ministral-8b 8001 1 8 32" &
+c2=$!
+wait "$c1" "$c2"
+pkill -f "quant_fr.serve|vllm serve" || true
 grep -h "quant-fr :" "$LOG"/server_*.txt
 echo "=> fini à ${SECONDS} s"
