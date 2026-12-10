@@ -1,0 +1,69 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3-8B
+language: [fr, en]
+pipeline_tag: text-generation
+tags: [gptq, w4a16, 4-bit, vllm, french, llm-compressor]
+---
+
+# QUANT-FR Qwen3-8B (GPTQ W4A16)
+
+Version 4 bits de [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B), calibrée pour le français.
+Poids en 4 bits (groupes de 128), activations en 16 bits. Servie par vLLM, elle tient sur un seul GPU de 16 Go.
+
+*English summary: 4-bit GPTQ (W4A16) version of Qwen3-8B, calibrated on French + English chat data. It keeps
+French closer to the 16-bit model than the public 4-bit versions do (see the tables below).*
+
+## Ce qui change par rapport aux versions 4 bits publiques
+
+Les versions 4 bits publiques sont calibrées sur des textes anglais. Celle-ci est calibrée sur **512 dialogues
+français et anglais** (questions de chat réelles, réponses régénérées par Qwen3-4B, sans message système). Les
+dialogues sont plus proches de l'usage réel que des textes encyclopédiques : sur Qwen3-4B, ils donnent un meilleur
+accord avec le 16 bits que Wikipédia.
+
+| Mesure, en français (écart avec le 16 bits) | **QUANT-FR** | GPTQ public | AWQ public |
+|---|---|---|---|
+| Tokens différents du 16 bits (réponse imposée, MT-Bench) | **4,96 %** | 6,00 % | 5,48 % |
+| Perte (nll) sur des articles de presse | **+0,034** | +0,038 | +0,048 |
+| Belebele (compréhension) | **−0,2 pt** | −2,0 pt | +1,3 pt |
+| Traduction EN → FR (chrF) | **−0,16** | −0,46 | −0,35 |
+
+Face au GPTQ public, sur les mêmes questions : Belebele FR **+1,8 pt** [+0,3 ; +3,2] et accord **+1,0 pt** [+0,7 ; +1,4].
+Les écarts sont appariés, avec un intervalle de confiance à 95 % par bootstrap. Le détail est dans
+`results/final/summary_qwen3_8b.md`.
+
+## Utilisation
+
+Avec le serveur QUANT-FR (Docker, API compatible OpenAI, voir `docs/deploiement.md`) :
+
+```bash
+QUANT_FR_PROFILE=qwen3-8b QUANT_FR_API_KEY=... docker compose up -d
+```
+
+Ou directement avec vLLM (≥ 0.34) :
+
+```bash
+vllm serve ./qwen3_8b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
+  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}'
+```
+
+## Fabrication
+
+| | |
+|---|---|
+| Méthode | GPTQ W4A16, symétrique, groupes de 128 (llm-compressor 0.12.0) |
+| Calibration | 512 dialogues (256 FR, 256 EN), 512 tokens au plus, 232 000 tokens au total |
+| Non quantifié | `lm_head` |
+| Durée | 88 min sur un GPU T4 |
+| Taille | 6,1 Go (contre 16,4 Go en 16 bits) |
+
+## Limites
+
+- Comme toute version 4 bits, le modèle s'écarte un peu du 16 bits (environ 5 % des tokens en réponse imposée).
+- Mesuré sur T4 (fp16) avec vLLM 0.34.0. Les autres moteurs et GPU n'ont pas été testés.
+- Mesures en français et en anglais seulement.
+- Le mode « thinking » de Qwen3 fonctionne mais n'a pas été évalué : le serveur QUANT-FR le désactive par défaut.
+
+## Licence
+
+Apache 2.0, comme le modèle d'origine. Les données de calibration sont à licence commerciale.
