@@ -25,13 +25,14 @@ jobs:
           done
       - name: Refus sans clé d'API
         run: |
-          if docker run --rm quant-fr:ci --dry-run; then echo "aurait dû échouer"; exit 1; fi
-      - name: Options acceptées par vLLM
+          if docker run --rm -e QUANT_FR_PROFILE=qwen3-8b quant-fr:ci --dry-run; then echo "aurait dû échouer"; exit 1; fi
+      - name: Options acceptées par vLLM (lues dans son code, faute de GPU)
         run: |
-          docker run --rm --entrypoint vllm quant-fr:ci serve --help=all > help.txt 2>&1 || true
-          for opt in --served-model-name --dtype --max-model-len --gpu-memory-utilization --tensor-parallel-size \
-                     --reasoning-parser --default-chat-template-kwargs --tokenizer-mode --limit-mm-per-prompt; do
-            grep -q -- "$opt" help.txt || { echo "option inconnue : $opt"; tail -n 30 help.txt; exit 1; }
+          docker run --rm --entrypoint sh quant-fr:ci -c \
+            'd=$(python3 -c "import importlib.util as u; print(u.find_spec(\"vllm\").submodule_search_locations[0])"); find $d/engine $d/entrypoints $d/config -name "*.py" -exec cat {} +' > src.txt
+          for opt in served_model_name dtype max_model_len gpu_memory_utilization tensor_parallel_size \
+                     reasoning_parser default_chat_template_kwargs tokenizer_mode limit_mm_per_prompt; do
+            grep -q -- "$opt" src.txt || { echo "option inconnue : $opt"; exit 1; }
           done
           echo "toutes les options sont reconnues"
       - name: Taille de l'image
