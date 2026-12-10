@@ -44,3 +44,14 @@ def test_summary_gains_and_lossless_check():
     assert "| 50% |" in lines["q4_e4b"]  # une réponse sur deux diffère de q4 seul
     assert "×" not in lines["fp16"]
     assert table.splitlines()[0].index("fr batch 1") < table.splitlines()[0].index("en batch 1")
+
+
+def test_capacity_stops_at_first_failing_level():
+    cap = load("capacity")
+
+    def lv(c, ttft, speed, err=0):
+        return {"concurrency": c, "errors": err, "ttft_p95": ttft, "user_tok_s_p10": speed}
+
+    levels = [lv(1, 0.2, 40), lv(4, 0.4, 30), lv(16, 1.5, 12), lv(32, 2.5, 9), lv(64, 1.0, 20)]
+    assert cap.capacity(levels, ttft=2.0, speed=10.0) == 16
+    assert cap.capacity([lv(1, 0.2, 40, err=1)], 2.0, 10.0) == 0

@@ -70,6 +70,9 @@ async def run_level(client: httpx.AsyncClient, model: str, prompts: list[str], c
     ok = [r for r in results if r.ok]
     ttft = [r.ttft for r in ok if r.ttft is not None]
     lat = [r.latency for r in ok]
+    # vitesse vue par chaque utilisateur une fois la réponse commencée
+    speed = [(r.output_tokens - 1) / (r.latency - r.ttft) for r in ok
+             if r.ttft is not None and r.output_tokens > 1 and r.latency > r.ttft]
     return {
         "concurrency": concurrency, "requests": len(results), "errors": len(results) - len(ok),
         "first_error": next((r.error for r in results if not r.ok), ""),
@@ -77,6 +80,7 @@ async def run_level(client: httpx.AsyncClient, model: str, prompts: list[str], c
         "output_tokens_per_s": round(sum(r.output_tokens for r in ok) / wall, 1),
         "ttft_p50": percentile(ttft, 50), "ttft_p95": percentile(ttft, 95),
         "latency_p50": percentile(lat, 50), "latency_p95": percentile(lat, 95),
+        "user_tok_s_p50": percentile(speed, 50), "user_tok_s_p10": percentile(speed, 10),
     }
 
 
@@ -85,10 +89,11 @@ def table(levels: list[dict]) -> str:
         return "—" if x is None else f"{x:.2f}"
 
     lines = ["| Utilisateurs simultanés | Requêtes/s | Tokens générés/s | 1er token médian (s) | 1er token p95 (s) "
-             "| Réponse médiane (s) | Réponse p95 (s) | Erreurs |", "|" + "---|" * 8]
+             "| Réponse médiane (s) | Réponse p95 (s) | Tokens/s par utilisateur (médiane) | Erreurs |", "|" + "---|" * 9]
     for r in levels:
         lines.append(f"| {r['concurrency']} | {r['requests_per_s']:.2f} | {r['output_tokens_per_s']:.0f} | {s(r['ttft_p50'])} "
-                     f"| {s(r['ttft_p95'])} | {s(r['latency_p50'])} | {s(r['latency_p95'])} | {r['errors']}/{r['requests']} |")
+                     f"| {s(r['ttft_p95'])} | {s(r['latency_p50'])} | {s(r['latency_p95'])} | {s(r.get('user_tok_s_p50'))} "
+                     f"| {r['errors']}/{r['requests']} |")
     return "\n".join(lines)
 
 
