@@ -2,7 +2,7 @@
 
     python scripts/check_api.py --url http://localhost:8000 --api-key "$CLE"
 
-Contrôles : santé, liste des modèles, réponse en français, sortie JSON, streaming, refus sans clé, métriques.
+Contrôles : santé, liste des modèles, réponse en français, sortie JSON, appel d'outil, raisonnement (Qwen3), streaming, refus sans clé, métriques.
 Code de sortie 0 si tout passe, 1 sinon.
 """
 
@@ -19,6 +19,9 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quant_fr.client import headers, stream_chat  # noqa: E402
 
+TOOL = {"type": "function", "function": {
+    "name": "chercher_client", "description": "Recherche une fiche client par nom d'entreprise.",
+    "parameters": {"type": "object", "properties": {"nom": {"type": "string"}}, "required": ["nom"]}}}
 FRENCH_WORDS = {"le", "la", "les", "de", "des", "et", "est", "un", "une", "pour", "en", "du", "que", "qui"}
 
 
@@ -57,6 +60,26 @@ async def checks(url: str, api_key: str | None, model: str | None) -> list[tuple
             out.append(("sortie JSON", ok, json.dumps(data, ensure_ascii=False)[:120]))
         except (KeyError, IndexError, TypeError, ValueError):
             out.append(("sortie JSON", False, f"HTTP {r.status_code} : réponse non JSON"))
+
+        r = await c.post("/v1/chat/completions", json={
+            "model": model, "temperature": 0, "max_tokens": 200, "tools": [TOOL], "tool_choice": "auto",
+            "messages": [{"role": "user", "content": "Retrouve-moi la fiche client de Transports Merlin."}]})
+        try:
+            call = r.json()["choices"][0]["message"]["tool_calls"][0]["function"]
+            ok = call["name"] == "chercher_client" and "merlin" in json.loads(call["arguments"])["nom"].lower()
+            out.append(("appel d'outil", ok, f"{call['name']} {call['arguments']}"))
+        except (KeyError, IndexError, TypeError, ValueError):
+            out.append(("appel d'outil", False, f"HTTP {r.status_code} : {r.text[:200]}"))
+
+        if "qwen3" in model:
+            r = await c.post("/v1/chat/completions", json={
+                "model": model, "temperature": 0, "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": True},
+                "messages": [{"role": "user", "content": "Un article coûte 80 € après une remise de 20 %. "
+                                                          "Quel était son prix avant remise ?"}]})
+            msg = r.json()["choices"][0]["message"] if r.status_code == 200 else {}
+            thought, text = msg.get("reasoning") or msg.get("reasoning_content") or "", msg.get("content") or ""
+            out.append(("raisonnement", bool(thought) and "100" in text,
+                        f"{len(thought)} caractères de réflexion, réponse : {text[-80:]!r}" if msg else f"HTTP {r.status_code}"))
 
         res = await stream_chat(c, model, [{"role": "user", "content": "Dis bonjour en une phrase."}], 32)
         out.append(("streaming", res.ok and res.ttft is not None,

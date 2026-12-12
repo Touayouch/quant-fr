@@ -35,12 +35,15 @@ class Profile:
     thinking_key: str | None = None  # option du modèle de chat qui active le raisonnement
 
 
+# Appels d'outils (champ « tools » de l'API) : le format dépend du modèle.
+TOOLS = ("--enable-auto-tool-choice", "--tool-call-parser")
+
 PROFILES: dict[str, Profile] = {
-    "qwen3-4b": Profile("Qwen/Qwen3-4B", "qwen3_4b_gptq_mix_n512", ("--reasoning-parser", "qwen3"), "enable_thinking"),
-    "qwen3-8b": Profile("Qwen/Qwen3-8B", "qwen3_8b_gptq_mix_n512", ("--reasoning-parser", "qwen3"), "enable_thinking"),
+    "qwen3-4b": Profile("Qwen/Qwen3-4B", "qwen3_4b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"),
+    "qwen3-8b": Profile("Qwen/Qwen3-8B", "qwen3_8b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"),
     # Ministral 3 est multimodal : seule la partie texte est servie, avec son modèle de chat Jinja.
     "ministral-8b": Profile("mistralai/Ministral-3-8B-Instruct-2512-BF16", "ministral_8b_gptq_mix_n512",
-                            ("--tokenizer-mode", "hf", "--limit-mm-per-prompt", '{"image": 0}')),
+                            ("--tokenizer-mode", "hf", "--limit-mm-per-prompt", '{"image": 0}', *TOOLS, "mistral")),
 }
 
 

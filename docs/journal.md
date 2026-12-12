@@ -231,3 +231,24 @@ Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message syst
 - Le goulot est la lecture du document, pas la génération : environ 1 requête toutes les 3 à 4 s, quel que soit le nombre d'utilisateurs. Le 4 bits n'y change rien (4B : même débit qu'en 16 bits).
 - Cause probable, non vérifiée : sur T4, vLLM choisit l'attention `TRITON_ATTN` (journaux du serveur), faute de FlashAttention, qui demande un GPU Ampere ou plus récent. Pas de mesure sur un tel GPU.
 - Les tokens/s de cet usage ne veulent rien dire : les réponses sont trop courtes. Seuls les requêtes/s et le temps avant le premier token comptent.
+
+## Tests métier (2026-12-12, `quant-fr-business` v1)
+
+2 h 04, 232 cas par modèle, réponses dans `results/business/`. Écarts appariés avec le modèle 16 bits, IC à 95 %.
+
+| Modèle | Tâche | 16 bits | 4 bits public (AWQ) | QUANT-FR |
+|---|---|---|---|---|
+| Qwen3-4B | Extraction exacte | 68,3 % | 70,0 % (+1,7 [−10,0 ; +13,3]) | 65,0 % (−3,3 [−8,3 ; 0,0]) |
+| Qwen3-4B | Appel d'outil exact | 97,5 % | 92,5 % (−5,0 [−12,5 ; 0,0]) | 87,5 % (**−10,0 [−20,0 ; −2,5]**) |
+| Qwen3-8B | Extraction exacte | 86,7 % | 66,7 % (**−20,0 [−30,0 ; −10,0]**) | 83,3 % (−3,3 [−8,3 ; 0,0]) |
+| Qwen3-8B | Appel d'outil exact | 100 % | 97,5 % (−2,5 [−7,5 ; 0,0]) | 100 % |
+| Ministral-8B | Extraction exacte | 96,7 % | — | 95,0 % (−1,7 [−5,0 ; 0,0]) |
+| Ministral-8B | Appel d'outil exact | 82,5 % | — | 77,5 % (−5,0 [−12,5 ; 0,0]) |
+
+Questions sur document et information dans un long texte : 100 % partout. Ces deux tâches sont trop faciles pour départager les versions.
+
+- **Qwen3-4B perd sur les appels d'outils.** Ses 5 échecs sur 40 portent tous sur la même formulation (« J'ai besoin des coordonnées du client … ») : il demande confirmation ou refuse au lieu d'appeler l'outil. Le 16 bits échoue une fois sur cette formulation, l'AWQ public trois fois. Pour des outils, préférer Qwen3-8B.
+- **Extraction :** toutes les erreurs portent sur le champ « client » (ville ajoutée au nom, ou prénom du destinataire). Montants, dates, numéros et villes sont tous justes. La notation est stricte : « Bâtir Ouest — Reims » compte comme une erreur.
+- **Ministral :** ses échecs sur les outils sont des refus de planifier une réunion à une date jugée trop lointaine (2027), dans les deux versions.
+- **Notation corrigée après coup :** vLLM retire le marqueur `[TOOL_CALLS]` de Ministral, et ses appels étaient tous comptés faux (0 % pour les deux versions). Les réponses enregistrées ont été renotées (`scripts/business_rescore.py`) ; les scores des Qwen n'ont pas changé.
+- **Manque trouvé dans le serveur :** les appels d'outils n'étaient pas activés dans `quant_fr.serve`. Ajoutés pour les trois modèles, avec un contrôle dans `check_api.py`. À vérifier sur GPU (`scripts/kaggle_v1_check.sh`).

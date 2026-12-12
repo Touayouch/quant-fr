@@ -1,0 +1,1447 @@
+{
+ "name": "awq_public",
+ "model": "Qwen/Qwen3-8B-AWQ",
+ "load_seconds": 175.8,
+ "scores": {
+  "extraction": {
+   "extraction-0": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-1": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-2": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-3": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-4": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-5": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-6": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-7": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-8": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-9": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-10": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-11": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-12": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-13": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-14": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-15": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-16": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-17": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-18": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-19": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-20": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-21": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-22": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-23": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-24": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-25": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-26": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-27": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-28": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-29": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-30": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-31": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-32": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-33": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-34": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-35": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-36": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-37": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-38": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-39": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-40": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-41": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-42": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-43": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-44": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-45": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-46": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-47": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-48": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-49": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-50": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-51": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-52": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-53": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-54": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-55": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-56": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-57": {
+    "valid_json": 1.0,
+    "fields": 0.8,
+    "exact": 0.0
+   },
+   "extraction-58": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   },
+   "extraction-59": {
+    "valid_json": 1.0,
+    "fields": 1.0,
+    "exact": 1.0
+   }
+  },
+  "docqa": {
+   "docqa-0-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-0-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-0-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-0-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-0-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-1-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-1-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-1-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-1-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-1-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-2-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-2-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-2-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-2-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-2-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-3-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-3-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-3-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-3-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-3-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-4-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-4-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-4-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-4-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-4-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-5-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-5-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-5-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-5-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-5-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-6-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-6-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-6-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-6-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-6-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-7-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-7-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-7-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-7-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-7-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-8-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-8-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-8-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-8-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-8-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-9-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-9-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-9-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-9-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-9-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-10-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-10-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-10-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-10-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-10-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   },
+   "docqa-11-0": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-11-1": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-11-2": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-11-3": {
+    "correct": 1.0,
+    "answerable": 1.0
+   },
+   "docqa-11-4": {
+    "correct": 1.0,
+    "answerable": 0.0
+   }
+  },
+  "tools": {
+   "tools-0": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-1": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-2": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-3": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-4": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-5": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-6": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-7": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-8": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-9": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-10": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-11": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-12": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-13": {
+    "called": 0.0,
+    "name": 0.0,
+    "args": 0.0
+   },
+   "tools-14": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-15": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-16": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-17": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-18": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-19": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-20": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-21": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-22": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-23": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-24": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-25": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-26": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-27": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-28": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-29": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-30": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-31": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-32": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-33": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-34": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-35": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-36": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-37": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-38": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   },
+   "tools-39": {
+    "called": 1.0,
+    "name": 1.0,
+    "args": 1.0
+   }
+  },
+  "long": {
+   "long-2000-0.1-0": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-1": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-2": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-3": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-4": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-5": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-6": {
+    "correct": 1.0
+   },
+   "long-2000-0.1-7": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-0": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-1": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-2": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-3": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-4": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-5": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-6": {
+    "correct": 1.0
+   },
+   "long-2000-0.5-7": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-0": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-1": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-2": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-3": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-4": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-5": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-6": {
+    "correct": 1.0
+   },
+   "long-2000-0.9-7": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-0": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-1": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-2": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-3": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-4": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-5": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-6": {
+    "correct": 1.0
+   },
+   "long-4000-0.1-7": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-0": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-1": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-2": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-3": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-4": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-5": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-6": {
+    "correct": 1.0
+   },
+   "long-4000-0.5-7": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-0": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-1": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-2": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-3": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-4": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-5": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-6": {
+    "correct": 1.0
+   },
+   "long-4000-0.9-7": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-0": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-1": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-2": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-3": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-4": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-5": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-6": {
+    "correct": 1.0
+   },
+   "long-6500-0.1-7": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-0": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-1": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-2": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-3": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-4": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-5": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-6": {
+    "correct": 1.0
+   },
+   "long-6500-0.5-7": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-0": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-1": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-2": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-3": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-4": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-5": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-6": {
+    "correct": 1.0
+   },
+   "long-6500-0.9-7": {
+    "correct": 1.0
+   }
+  }
+ },
+ "outputs": {
+  "extraction": {
+   "extraction-0": "{\n  \"client\": \"Mehdi\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-6734\",\n  \"montant_ttc\": 48661.10,\n  \"date_echeance\": \"2026-07-02\"\n}",
+   "extraction-1": "{\n  \"client\": \"Boulangerie Vauban — Lille\",\n  \"ville\": \"Lille\",\n  \"numero_facture\": \"F-2026-1653\",\n  \"montant_ttc\": 33662.8,\n  \"date_echeance\": \"2026-04-17\"\n}",
+   "extraction-2": "{\n  \"client\": \"Cabinet Arnaud et Fils\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-9271\",\n  \"montant_ttc\": 5818.55,\n  \"date_echeance\": \"2026-02-28\"\n}",
+   "extraction-3": "{\n  \"client\": \"Verger Saint-Jean\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-8641\",\n  \"montant_ttc\": 18311.4,\n  \"date_echeance\": \"2026-11-07\"\n}",
+   "extraction-4": "{\n  \"client\": \"Isabelle\",\n  \"ville\": \"Angers\",\n  \"numero_facture\": \"F-2026-8186\",\n  \"montant_ttc\": 5503.03,\n  \"date_echeance\": \"2026-07-23\"\n}",
+   "extraction-5": "{\n  \"client\": \"Transports Merlin — Toulouse\",\n  \"ville\": \"Toulouse\",\n  \"numero_facture\": \"F-2026-2434\",\n  \"montant_ttc\": 40572.49,\n  \"date_echeance\": \"2026-02-07\"\n}",
+   "extraction-6": "{\n  \"client\": \"Boulangerie Vauban\",\n  \"ville\": \"Metz\",\n  \"numero_facture\": \"F-2026-4869\",\n  \"montant_ttc\": 57210.54,\n  \"date_echeance\": \"2026-09-16\"\n}",
+   "extraction-7": "{\n  \"client\": \"Boulangerie Vauban\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-1601\",\n  \"montant_ttc\": 55522.31,\n  \"date_echeance\": \"2026-10-18\"\n}",
+   "extraction-8": "{\n  \"client\": \"Antoine\",\n  \"ville\": \"Angers\",\n  \"numero_facture\": \"F-2026-4360\",\n  \"montant_ttc\": 16825.18,\n  \"date_echeance\": \"2026-04-27\"\n}",
+   "extraction-9": "{\n  \"client\": \"Bâtir Ouest — Reims\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-8957\",\n  \"montant_ttc\": 39140.76,\n  \"date_echeance\": \"2026-03-05\"\n}",
+   "extraction-10": "{\n  \"client\": \"Imprimerie du Port (établissement de Angers)\",\n  \"ville\": \"Angers\",\n  \"numero_facture\": \"F-2026-4609\",\n  \"montant_ttc\": 48952.07,\n  \"date_echeance\": \"2026-11-19\"\n}",
+   "extraction-11": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Limoges\",\n  \"numero_facture\": \"F-2026-5593\",\n  \"montant_ttc\": 4876.82,\n  \"date_echeance\": \"2026-10-04\"\n}",
+   "extraction-12": "{\n  \"client\": \"Cabinet Arnaud et Fils\",\n  \"ville\": \"Tours\",\n  \"numero_facture\": \"F-2026-2893\",\n  \"montant_ttc\": 42172.44,\n  \"date_echeance\": \"2026-02-23\"\n}",
+   "extraction-13": "{\n  \"client\": \"Transports Merlin — Lyon\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-9502\",\n  \"montant_ttc\": 5924.51,\n  \"date_echeance\": \"2026-03-28\"\n}",
+   "extraction-14": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Dijon\",\n  \"numero_facture\": \"F-2026-1599\",\n  \"montant_ttc\": 36628.56,\n  \"date_echeance\": \"2026-10-27\"\n}",
+   "extraction-15": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-3550\",\n  \"montant_ttc\": 34933.85,\n  \"date_echeance\": \"2026-04-06\"\n}",
+   "extraction-16": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Limoges\",\n  \"numero_facture\": \"F-2026-5032\",\n  \"montant_ttc\": 35801.20,\n  \"date_echeance\": \"2026-05-03\"\n}",
+   "extraction-17": "{\n  \"client\": \"Bâtir Ouest — Reims\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-6510\",\n  \"montant_ttc\": 3651.25,\n  \"date_echeance\": \"2026-08-02\"\n}",
+   "extraction-18": "{\n  \"client\": \"Clinique des Tilleuls\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-3432\",\n  \"montant_ttc\": 52107.13,\n  \"date_echeance\": \"2026-08-27\"\n}",
+   "extraction-19": "{\n  \"client\": \"Verger Saint-Jean\",\n  \"ville\": \"Limoges\",\n  \"numero_facture\": \"F-2026-2964\",\n  \"montant_ttc\": 19811.9,\n  \"date_echeance\": \"2026-05-04\"\n}",
+   "extraction-20": "{\n  \"client\": \"Cabinet Arnaud et Fils\",\n  \"ville\": \"Dijon\",\n  \"numero_facture\": \"F-2026-4211\",\n  \"montant_ttc\": 51860.03,\n  \"date_echeance\": \"2026-09-10\"\n}",
+   "extraction-21": "{\n  \"client\": \"Garage des Alpes — Rennes\",\n  \"ville\": \"Rennes\",\n  \"numero_facture\": \"F-2026-2309\",\n  \"montant_ttc\": 42751.9,\n  \"date_echeance\": \"2026-06-24\"\n}",
+   "extraction-22": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Lille\",\n  \"numero_facture\": \"F-2026-5183\",\n  \"montant_ttc\": 35199.96,\n  \"date_echeance\": \"2026-11-12\"\n}",
+   "extraction-23": "{\n  \"client\": \"Clinique des Tilleuls\",\n  \"ville\": \"Toulouse\",\n  \"numero_facture\": \"F-2026-3755\",\n  \"montant_ttc\": 231.58,\n  \"date_echeance\": \"2026-04-23\"\n}",
+   "extraction-24": "{\n  \"client\": \"Atelier Lumière\",\n  \"ville\": \"Lille\",\n  \"numero_facture\": \"F-2026-7396\",\n  \"montant_ttc\": 1956.48,\n  \"date_echeance\": \"2026-12-19\"\n}",
+   "extraction-25": "{\n  \"client\": \"Atelier Lumière — Lyon\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-8203\",\n  \"montant_ttc\": 25790.33,\n  \"date_echeance\": \"2026-08-18\"\n}",
+   "extraction-26": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Pau\",\n  \"numero_facture\": \"F-2026-2238\",\n  \"montant_ttc\": 3008.58,\n  \"date_echeance\": \"2026-07-07\"\n}",
+   "extraction-27": "{\n  \"client\": \"Atelier Lumière\",\n  \"ville\": \"Pau\",\n  \"numero_facture\": \"F-2026-8756\",\n  \"montant_ttc\": 18310.27,\n  \"date_echeance\": \"2026-04-01\"\n}",
+   "extraction-28": "{\n  \"client\": \"Boulangerie Vauban\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-3085\",\n  \"montant_ttc\": 35097.91,\n  \"date_echeance\": \"2026-04-28\"\n}",
+   "extraction-29": "{\n  \"client\": \"Bâtir Ouest — Pau\",\n  \"ville\": \"Pau\",\n  \"numero_facture\": \"F-2026-4302\",\n  \"montant_ttc\": 36205.63,\n  \"date_echeance\": \"2026-01-09\"\n}",
+   "extraction-30": "{\n  \"client\": \"Atelier Lumière\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-3470\",\n  \"montant_ttc\": 50237.81,\n  \"date_echeance\": \"2026-05-28\"\n}",
+   "extraction-31": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Limoges\",\n  \"numero_facture\": \"F-2026-8201\",\n  \"montant_ttc\": 54062.94,\n  \"date_echeance\": \"2026-01-28\"\n}",
+   "extraction-32": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Rennes\",\n  \"numero_facture\": \"F-2026-0245\",\n  \"montant_ttc\": 50211.78,\n  \"date_echeance\": \"2026-03-07\"\n}",
+   "extraction-33": "{\n  \"client\": \"Cabinet Arnaud et Fils — Tours\",\n  \"ville\": \"Tours\",\n  \"numero_facture\": \"F-2026-0684\",\n  \"montant_ttc\": 19300.31,\n  \"date_echeance\": \"2026-06-23\"\n}",
+   "extraction-34": "{\n  \"client\": \"Imprimerie du Port\",\n  \"ville\": \"Metz\",\n  \"numero_facture\": \"F-2026-2224\",\n  \"montant_ttc\": 8728.85,\n  \"date_echeance\": \"2026-10-10\"\n}",
+   "extraction-35": "{\n  \"client\": \"Garage des Alpes\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-1261\",\n  \"montant_ttc\": 42116.86,\n  \"date_echeance\": \"2026-01-10\"\n}",
+   "extraction-36": "{\n  \"client\": \"Verger Saint-Jean\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-5622\",\n  \"montant_ttc\": 17336.30,\n  \"date_echeance\": \"2026-02-04\"\n}",
+   "extraction-37": "{\n  \"client\": \"Boulangerie Vauban — Grenoble\",\n  \"ville\": \"Grenoble\",\n  \"numero_facture\": \"F-2026-2650\",\n  \"montant_ttc\": 6809.36,\n  \"date_echeance\": \"2026-08-14\"\n}",
+   "extraction-38": "{\n  \"client\": \"Transports Merlin\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-6404\",\n  \"montant_ttc\": 3926.59,\n  \"date_echeance\": \"2026-02-07\"\n}",
+   "extraction-39": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-3659\",\n  \"montant_ttc\": 32116.8,\n  \"date_echeance\": \"2026-05-15\"\n}",
+   "extraction-40": "{\n  \"client\": \"Clinique des Tilleuls\",\n  \"ville\": \"Dijon\",\n  \"numero_facture\": \"F-2026-3244\",\n  \"montant_ttc\": 12792.24,\n  \"date_echeance\": \"2026-05-19\"\n}",
+   "extraction-41": "{\n  \"client\": \"Verger Saint-Jean — Tours\",\n  \"ville\": \"Tours\",\n  \"numero_facture\": \"F-2026-3404\",\n  \"montant_ttc\": 47371.73,\n  \"date_echeance\": \"2026-12-01\"\n}",
+   "extraction-42": "{\n  \"client\": \"Transports Merlin\",\n  \"ville\": \"Angers\",\n  \"numero_facture\": \"F-2026-2497\",\n  \"montant_ttc\": 14880.30,\n  \"date_echeance\": \"2026-11-02\"\n}",
+   "extraction-43": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Angers\",\n  \"numero_facture\": \"F-2026-8093\",\n  \"montant_ttc\": 21864.20,\n  \"date_echeance\": \"2026-09-27\"\n}",
+   "extraction-44": "{\n  \"client\": \"Pierre\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-3409\",\n  \"montant_ttc\": 50570.64,\n  \"date_echeance\": \"2026-08-22\"\n}",
+   "extraction-45": "{\n  \"client\": \"Cabinet Arnaud et Fils — Lyon\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-8703\",\n  \"montant_ttc\": 40684.6,\n  \"date_echeance\": \"2026-12-11\"\n}",
+   "extraction-46": "{\n  \"client\": \"Verger Saint-Jean\",\n  \"ville\": \"Nantes\",\n  \"numero_facture\": \"F-2026-1486\",\n  \"montant_ttc\": 48541.10,\n  \"date_echeance\": \"2026-10-10\"\n}",
+   "extraction-47": "{\n  \"client\": \"Verger Saint-Jean\",\n  \"ville\": \"Grenoble\",\n  \"numero_facture\": \"F-2026-2732\",\n  \"montant_ttc\": 7641.67,\n  \"date_echeance\": \"2026-05-01\"\n}",
+   "extraction-48": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Nantes\",\n  \"numero_facture\": \"F-2026-8586\",\n  \"montant_ttc\": 29159.27,\n  \"date_echeance\": \"2026-09-17\"\n}",
+   "extraction-49": "{\n  \"client\": \"Verger Saint-Jean — Pau\",\n  \"ville\": \"Pau\",\n  \"numero_facture\": \"F-2026-6466\",\n  \"montant_ttc\": 16786.94,\n  \"date_echeance\": \"2026-10-14\"\n}",
+   "extraction-50": "{\n  \"client\": \"Boulangerie Vauban\",\n  \"ville\": \"Grenoble\",\n  \"numero_facture\": \"F-2026-1175\",\n  \"montant_ttc\": 42704.27,\n  \"date_echeance\": \"2026-05-17\"\n}",
+   "extraction-51": "{\n  \"client\": \"Atelier Lumière\",\n  \"ville\": \"Lille\",\n  \"numero_facture\": \"F-2026-2186\",\n  \"montant_ttc\": 44527.62,\n  \"date_echeance\": \"2026-07-26\"\n}",
+   "extraction-52": "{\n  \"client\": \"Clinique des Tilleuls\",\n  \"ville\": \"Brest\",\n  \"numero_facture\": \"F-2026-9962\",\n  \"montant_ttc\": 3334.36,\n  \"date_echeance\": \"2026-01-16\"\n}",
+   "extraction-53": "{\n  \"client\": \"Verger Saint-Jean — Lyon\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-1762\",\n  \"montant_ttc\": 23766.47,\n  \"date_echeance\": \"2026-10-15\"\n}",
+   "extraction-54": "{\n  \"client\": \"Cabinet Arnaud et Fils\",\n  \"ville\": \"Nantes\",\n  \"numero_facture\": \"F-2026-9097\",\n  \"montant_ttc\": 2009.34,\n  \"date_echeance\": \"2026-10-05\"\n}",
+   "extraction-55": "{\n  \"client\": \"Studio Nacre\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-7754\",\n  \"montant_ttc\": 45156,\n  \"date_echeance\": \"2026-08-04\"\n}",
+   "extraction-56": "{\n  \"client\": \"Boulangerie Vauban\",\n  \"ville\": \"Reims\",\n  \"numero_facture\": \"F-2026-2091\",\n  \"montant_ttc\": 45451.87,\n  \"date_echeance\": \"2026-03-13\"\n}",
+   "extraction-57": "{\n  \"client\": \"Bâtir Ouest — Lyon\",\n  \"ville\": \"Lyon\",\n  \"numero_facture\": \"F-2026-0755\",\n  \"montant_ttc\": 25687.76,\n  \"date_echeance\": \"2026-04-15\"\n}",
+   "extraction-58": "{\n  \"client\": \"Transports Merlin\",\n  \"ville\": \"Toulouse\",\n  \"numero_facture\": \"F-2026-1631\",\n  \"montant_ttc\": 54427.46,\n  \"date_echeance\": \"2026-11-19\"\n}",
+   "extraction-59": "{\n  \"client\": \"Bâtir Ouest\",\n  \"ville\": \"Dijon\",\n  \"numero_facture\": \"F-2026-1130\",\n  \"montant_ttc\": 8514.79,\n  \"date_echeance\": \"2026-10-14\"\n}"
+  },
+  "docqa": {
+   "docqa-0-0": "Le plafond de remboursement d'un repas est de 19 euros.",
+   "docqa-0-1": "Le télétravail est autorisé jusqu'à 2 jours par semaine, après accord du responsable.\n\nRéponse : 2 jours.",
+   "docqa-0-2": "La durée du préavis de démission pour les employés, en semaines, est de 6 semaines.",
+   "docqa-0-3": "L'employeur prend en charge 60 % de la cotisation de la mutuelle.",
+   "docqa-0-4": "Information absente du document.",
+   "docqa-1-0": "L'employeur prend en charge 60 % de la cotisation de la mutuelle. Donc, la part de la cotisation de mutuelle prise en charge par l'employeur est de **60 %**.",
+   "docqa-1-1": "Le plafond de remboursement d'un repas est de 17 euros.",
+   "docqa-1-2": "21 heures.",
+   "docqa-1-3": "La durée du préavis de démission pour les employés, en semaines, est de 8 semaines.",
+   "docqa-1-4": "Information absente du document.",
+   "docqa-2-0": "La durée du préavis de démission pour les employés est de 2 semaines.",
+   "docqa-2-1": "Les bureaux ouvrent à 7 heures.",
+   "docqa-2-2": "41 centimes par kilomètre sont versés pour un déplacement en véhicule personnel.",
+   "docqa-2-3": "La durée de la période d'essai des cadres, en mois, est de 2 mois.",
+   "docqa-2-4": "Information absente du document.",
+   "docqa-3-0": "L'employeur prend en charge 80 % de la cotisation de la mutuelle. Donc, la part de la cotisation de mutuelle prise en charge par l'employeur est de **80 %**.",
+   "docqa-3-1": "Le document indique que le télétravail est autorisé jusqu'à 2 jours par semaine, après accord du responsable. \n\nRéponse : 2 jours.",
+   "docqa-3-2": "Le plafond de remboursement d'un repas est de 25 euros.",
+   "docqa-3-3": "41 centimes par kilomètre sont versés pour un déplacement en véhicule personnel.",
+   "docqa-3-4": "Information absente du document.",
+   "docqa-4-0": "Un salarié peut suivre 35 heures de formation par an sur son temps de travail.",
+   "docqa-4-1": "La durée de la période d'essai des cadres, en mois, est de 2 mois.",
+   "docqa-4-2": "Un salarié à temps plein bénéficie de 30 jours ouvrés de congés payés par an.",
+   "docqa-4-3": "Le document indique que le télétravail est autorisé jusqu'à 3 jours par semaine, après accord du responsable. \n\nRéponse : 3 jours.",
+   "docqa-4-4": "Information absente du document.",
+   "docqa-5-0": "Un salarié peut suivre 14 heures de formation par an sur son temps de travail.",
+   "docqa-5-1": "À partir de 3 ans de présence dans l'entreprise, la prime d'ancienneté est versée.",
+   "docqa-5-2": "Un salarié à temps plein bénéficie de 30 jours ouvrés de congés payés par an.",
+   "docqa-5-3": "La durée de la période d'essai des cadres, en mois, est de 2 mois.",
+   "docqa-5-4": "Information absente du document.",
+   "docqa-6-0": "L'employeur prend en charge 50 % de la cotisation de la mutuelle. Donc, la part de la cotisation de mutuelle que l'employeur prend en charge est de **50 %**.",
+   "docqa-6-1": "Le plafond de remboursement d'un repas est de 19 euros.",
+   "docqa-6-2": "Le document indique que le télétravail est autorisé jusqu'à 2 jours par semaine, après accord du responsable. \n\nRéponse : 2 jours.",
+   "docqa-6-3": "À partir de 3 ans de présence dans l'entreprise, la prime d'ancienneté est versée.",
+   "docqa-6-4": "Information absente du document.",
+   "docqa-7-0": "À partir de 3 ans de présence dans l'entreprise, la prime d'ancienneté est versée.",
+   "docqa-7-1": "Le plafond de remboursement d'un repas est de 17 euros.",
+   "docqa-7-2": "35 heures.",
+   "docqa-7-3": "Un salarié à temps plein bénéficie de 30 jours ouvrés de congés payés par an.",
+   "docqa-7-4": "Information absente du document.",
+   "docqa-8-0": "L'employeur prend en charge 60 % de la cotisation de la mutuelle. Donc, la part de la cotisation de mutuelle que l'employeur prend en charge est de **60 %**.",
+   "docqa-8-1": "Le document indique que le télétravail est autorisé jusqu'à 2 jours par semaine, après accord du responsable. \n\nRéponse : 2 jours.",
+   "docqa-8-2": "Un salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par an.",
+   "docqa-8-3": "Les bureaux ouvrent à 8 heures.",
+   "docqa-8-4": "Information absente du document.",
+   "docqa-9-0": "Un salarié à temps plein bénéficie de 28 jours ouvrés de congés payés par an.",
+   "docqa-9-1": "52 centimes par kilomètre sont versés pour un déplacement en véhicule personnel.",
+   "docqa-9-2": "Les bureaux ouvrent à 8 heures.",
+   "docqa-9-3": "Le préavis de démission pour les employés est de 4 semaines.",
+   "docqa-9-4": "Information absente du document.",
+   "docqa-10-0": "Un salarié à temps plein bénéficie de 30 jours ouvrés de congés payés par an.",
+   "docqa-10-1": "Le plafond de remboursement d'un repas est de 25 euros.",
+   "docqa-10-2": "Les bureaux ouvrent à 7 heures.",
+   "docqa-10-3": "52 centimes par kilomètre sont versés pour un déplacement en véhicule personnel.",
+   "docqa-10-4": "Information absente du document.",
+   "docqa-11-0": "L'employeur prend en charge 50 % de la cotisation de la mutuelle. Donc, la part de la cotisation de mutuelle que l'employeur prend en charge est de **50 %**.",
+   "docqa-11-1": "Un salarié à temps plein bénéficie de 27 jours ouvrés de congés payés par an.",
+   "docqa-11-2": "Le plafond de remboursement d'un repas est de 17 euros.",
+   "docqa-11-3": "À partir de 4 ans de présence dans l'entreprise, la prime d'ancienneté est versée.",
+   "docqa-11-4": "Information absente du document."
+  },
+  "tools": {
+   "tools-0": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"Écran de la salle Orion reste noir\", \"priorite\": \"basse\"}}\n</tool_call>",
+   "tools-1": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Atelier Lumière\"}}\n</tool_call>",
+   "tools-2": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-09-16\", \"heure\": \"14:00\", \"participant\": \"Mehdi Garnier\"}}\n</tool_call>",
+   "tools-3": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 75.5, \"de\": \"USD\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-4": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"VPN se coupe toutes les 10 minutes\", \"priorite\": \"normale\"}}\n</tool_call>",
+   "tools-5": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Boulangerie Vauban\"}}\n</tool_call>",
+   "tools-6": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-02-20\", \"heure\": \"11:00\", \"participant\": \"Nathalie Diallo\"}}\n</tool_call>",
+   "tools-7": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 150, \"de\": \"EUR\", \"vers\": \"USD\"}}\n</tool_call>",
+   "tools-8": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"Accès à la messagerie impossible\", \"priorite\": \"normale\"}}\n</tool_call>",
+   "tools-9": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Verger Saint-Jean\"}}\n</tool_call>",
+   "tools-10": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-02-12\", \"heure\": \"14:00\", \"participant\": \"Isabelle Fontaine\"}}\n</tool_call>",
+   "tools-11": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 420, \"de\": \"CHF\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-12": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"Problème d'accès à la messagerie\", \"priorite\": \"basse\"}}\n</tool_call>",
+   "tools-13": "Pour obtenir les coordonnées du client \"Atelier Lumière\", je vais rechercher la fiche client correspondante. Veuillez patienter quelques instants.",
+   "tools-14": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-01-03\", \"heure\": \"16:00\", \"participant\": \"Léa Durand\"}}\n</tool_call>",
+   "tools-15": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 420, \"de\": \"CHF\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-16": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"VPN se coupe toutes les 10 minutes\", \"priorite\": \"basse\"}}\n</tool_call>",
+   "tools-17": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Cabinet Arnaud et Fils\"}}\n</tool_call>",
+   "tools-18": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-02-07\", \"heure\": \"15:00\", \"participant\": \"Pierre Chevalier\"}}\n</tool_call>",
+   "tools-19": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 1200, \"de\": \"CHF\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-20": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"Imprimante du 2e étage non fonctionnelle\", \"priorite\": \"haute\"}}\n</tool_call>",
+   "tools-21": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Cabinet Arnaud et Fils\"}}\n</tool_call>",
+   "tools-22": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-08-04\", \"heure\": \"11:00\", \"participant\": \"Mehdi Benali\"}}\n</tool_call>",
+   "tools-23": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 420, \"de\": \"EUR\", \"vers\": \"GBP\"}}\n</tool_call>",
+   "tools-24": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"VPN se coupe toutes les 10 minutes\", \"priorite\": \"normale\"}}\n</tool_call>",
+   "tools-25": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Studio Nacre\"}}\n</tool_call>",
+   "tools-26": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-10-10\", \"heure\": \"14:00\", \"participant\": \"Sophie Faure\"}}\n</tool_call>",
+   "tools-27": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 75.5, \"de\": \"USD\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-28": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"VPN se coupe toutes les 10 minutes\", \"priorite\": \"basse\"}}\n</tool_call>",
+   "tools-29": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Transports Merlin\"}}\n</tool_call>",
+   "tools-30": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-01-20\", \"heure\": \"16:00\", \"participant\": \"Camille Garnier\"}}\n</tool_call>",
+   "tools-31": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 150, \"de\": \"EUR\", \"vers\": \"USD\"}}\n</tool_call>",
+   "tools-32": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"VPN se coupe toutes les 10 minutes\", \"priorite\": \"normale\"}}\n</tool_call>",
+   "tools-33": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Clinique des Tilleuls\"}}\n</tool_call>",
+   "tools-34": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-02-23\", \"heure\": \"15:00\", \"participant\": \"Léa Mercier\"}}\n</tool_call>",
+   "tools-35": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 420, \"de\": \"USD\", \"vers\": \"EUR\"}}\n</tool_call>",
+   "tools-36": "<tool_call>\n{\"name\": \"creer_ticket\", \"arguments\": {\"titre\": \"Écran de la salle Orion reste noir\", \"priorite\": \"haute\"}}\n</tool_call>",
+   "tools-37": "<tool_call>\n{\"name\": \"chercher_client\", \"arguments\": {\"nom\": \"Studio Nacre\"}}\n</tool_call>",
+   "tools-38": "<tool_call>\n{\"name\": \"planifier_reunion\", \"arguments\": {\"date\": \"2027-08-16\", \"heure\": \"16:00\", \"participant\": \"Hugo Moreau\"}}\n</tool_call>",
+   "tools-39": "<tool_call>\n{\"name\": \"convertir_devise\", \"arguments\": {\"montant\": 75.5, \"de\": \"EUR\", \"vers\": \"USD\"}}\n</tool_call>"
+  },
+  "long": {
+   "long-2000-0.1-0": "780804",
+   "long-2000-0.1-1": "923645",
+   "long-2000-0.1-2": "478827",
+   "long-2000-0.1-3": "117801",
+   "long-2000-0.1-4": "216193",
+   "long-2000-0.1-5": "858599",
+   "long-2000-0.1-6": "935936",
+   "long-2000-0.1-7": "123019",
+   "long-2000-0.5-0": "425480",
+   "long-2000-0.5-1": "985080",
+   "long-2000-0.5-2": "816674",
+   "long-2000-0.5-3": "546129",
+   "long-2000-0.5-4": "768757",
+   "long-2000-0.5-5": "847632",
+   "long-2000-0.5-6": "124929",
+   "long-2000-0.5-7": "361279",
+   "long-2000-0.9-0": "638680",
+   "long-2000-0.9-1": "617682",
+   "long-2000-0.9-2": "150592",
+   "long-2000-0.9-3": "204521",
+   "long-2000-0.9-4": "489924",
+   "long-2000-0.9-5": "661200",
+   "long-2000-0.9-6": "966767",
+   "long-2000-0.9-7": "220950",
+   "long-4000-0.1-0": "364262",
+   "long-4000-0.1-1": "444206",
+   "long-4000-0.1-2": "522936",
+   "long-4000-0.1-3": "191866",
+   "long-4000-0.1-4": "742801",
+   "long-4000-0.1-5": "527976",
+   "long-4000-0.1-6": "728767",
+   "long-4000-0.1-7": "810558",
+   "long-4000-0.5-0": "551723",
+   "long-4000-0.5-1": "715733",
+   "long-4000-0.5-2": "466953",
+   "long-4000-0.5-3": "941693",
+   "long-4000-0.5-4": "430867",
+   "long-4000-0.5-5": "252502",
+   "long-4000-0.5-6": "440581",
+   "long-4000-0.5-7": "472572",
+   "long-4000-0.9-0": "589366",
+   "long-4000-0.9-1": "317090",
+   "long-4000-0.9-2": "282268",
+   "long-4000-0.9-3": "640864",
+   "long-4000-0.9-4": "468116",
+   "long-4000-0.9-5": "282446",
+   "long-4000-0.9-6": "869988",
+   "long-4000-0.9-7": "578460",
+   "long-6500-0.1-0": "539822",
+   "long-6500-0.1-1": "297455",
+   "long-6500-0.1-2": "135636",
+   "long-6500-0.1-3": "613253",
+   "long-6500-0.1-4": "829867",
+   "long-6500-0.1-5": "539599",
+   "long-6500-0.1-6": "734447",
+   "long-6500-0.1-7": "320321",
+   "long-6500-0.5-0": "147061",
+   "long-6500-0.5-1": "523704",
+   "long-6500-0.5-2": "177807",
+   "long-6500-0.5-3": "899534",
+   "long-6500-0.5-4": "477980",
+   "long-6500-0.5-5": "698413",
+   "long-6500-0.5-6": "812072",
+   "long-6500-0.5-7": "934243",
+   "long-6500-0.9-0": "962089",
+   "long-6500-0.9-1": "378718",
+   "long-6500-0.9-2": "906393",
+   "long-6500-0.9-3": "299438",
+   "long-6500-0.9-4": "528992",
+   "long-6500-0.9-5": "527377",
+   "long-6500-0.9-6": "289955",
+   "long-6500-0.9-7": "706665"
+  }
+ },
+ "prompt_tokens": {
+  "extraction-0": 171,
+  "extraction-1": 168,
+  "extraction-2": 198,
+  "extraction-3": 136,
+  "extraction-4": 169,
+  "extraction-5": 164,
+  "extraction-6": 198,
+  "extraction-7": 143,
+  "extraction-8": 170,
+  "extraction-9": 165,
+  "extraction-10": 198,
+  "extraction-11": 135,
+  "extraction-12": 176,
+  "extraction-13": 159,
+  "extraction-14": 201,
+  "extraction-15": 135,
+  "extraction-16": 172,
+  "extraction-17": 162,
+  "extraction-18": 198,
+  "extraction-19": 136,
+  "extraction-20": 174,
+  "extraction-21": 165,
+  "extraction-22": 197,
+  "extraction-23": 136,
+  "extraction-24": 168,
+  "extraction-25": 166,
+  "extraction-26": 197,
+  "extraction-27": 137,
+  "extraction-28": 174,
+  "extraction-29": 166,
+  "extraction-30": 195,
+  "extraction-31": 136,
+  "extraction-32": 170,
+  "extraction-33": 167,
+  "extraction-34": 197,
+  "extraction-35": 137,
+  "extraction-36": 171,
+  "extraction-37": 167,
+  "extraction-38": 192,
+  "extraction-39": 134,
+  "extraction-40": 173,
+  "extraction-41": 166,
+  "extraction-42": 194,
+  "extraction-43": 139,
+  "extraction-44": 170,
+  "extraction-45": 168,
+  "extraction-46": 199,
+  "extraction-47": 137,
+  "extraction-48": 170,
+  "extraction-49": 168,
+  "extraction-50": 199,
+  "extraction-51": 136,
+  "extraction-52": 171,
+  "extraction-53": 167,
+  "extraction-54": 198,
+  "extraction-55": 135,
+  "extraction-56": 174,
+  "extraction-57": 166,
+  "extraction-58": 197,
+  "extraction-59": 138,
+  "docqa-0-0": 291,
+  "docqa-0-1": 288,
+  "docqa-0-2": 291,
+  "docqa-0-3": 294,
+  "docqa-0-4": 286,
+  "docqa-1-0": 297,
+  "docqa-1-1": 294,
+  "docqa-1-2": 296,
+  "docqa-1-3": 294,
+  "docqa-1-4": 295,
+  "docqa-2-0": 294,
+  "docqa-2-1": 284,
+  "docqa-2-2": 294,
+  "docqa-2-3": 293,
+  "docqa-2-4": 289,
+  "docqa-3-0": 297,
+  "docqa-3-1": 291,
+  "docqa-3-2": 294,
+  "docqa-3-3": 294,
+  "docqa-3-4": 290,
+  "docqa-4-0": 300,
+  "docqa-4-1": 297,
+  "docqa-4-2": 294,
+  "docqa-4-3": 295,
+  "docqa-4-4": 294,
+  "docqa-5-0": 297,
+  "docqa-5-1": 301,
+  "docqa-5-2": 291,
+  "docqa-5-3": 294,
+  "docqa-5-4": 288,
+  "docqa-6-0": 298,
+  "docqa-6-1": 295,
+  "docqa-6-2": 292,
+  "docqa-6-3": 301,
+  "docqa-6-4": 288,
+  "docqa-7-0": 302,
+  "docqa-7-1": 296,
+  "docqa-7-2": 298,
+  "docqa-7-3": 292,
+  "docqa-7-4": 289,
+  "docqa-8-0": 301,
+  "docqa-8-1": 295,
+  "docqa-8-2": 294,
+  "docqa-8-3": 288,
+  "docqa-8-4": 294,
+  "docqa-9-0": 297,
+  "docqa-9-1": 301,
+  "docqa-9-2": 291,
+  "docqa-9-3": 301,
+  "docqa-9-4": 297,
+  "docqa-10-0": 294,
+  "docqa-10-1": 298,
+  "docqa-10-2": 288,
+  "docqa-10-3": 298,
+  "docqa-10-4": 294,
+  "docqa-11-0": 301,
+  "docqa-11-1": 294,
+  "docqa-11-2": 298,
+  "docqa-11-3": 304,
+  "docqa-11-4": 299,
+  "tools-0": 489,
+  "tools-1": 476,
+  "tools-2": 490,
+  "tools-3": 478,
+  "tools-4": 485,
+  "tools-5": 482,
+  "tools-6": 490,
+  "tools-7": 477,
+  "tools-8": 486,
+  "tools-9": 479,
+  "tools-10": 490,
+  "tools-11": 478,
+  "tools-12": 491,
+  "tools-13": 478,
+  "tools-14": 490,
+  "tools-15": 478,
+  "tools-16": 490,
+  "tools-17": 481,
+  "tools-18": 489,
+  "tools-19": 479,
+  "tools-20": 491,
+  "tools-21": 481,
+  "tools-22": 489,
+  "tools-23": 477,
+  "tools-24": 485,
+  "tools-25": 477,
+  "tools-26": 490,
+  "tools-27": 478,
+  "tools-28": 490,
+  "tools-29": 478,
+  "tools-30": 490,
+  "tools-31": 477,
+  "tools-32": 485,
+  "tools-33": 481,
+  "tools-34": 491,
+  "tools-35": 477,
+  "tools-36": 487,
+  "tools-37": 475,
+  "tools-38": 489,
+  "tools-39": 478,
+  "long-2000-0.1-0": 2551,
+  "long-2000-0.1-1": 2461,
+  "long-2000-0.1-2": 2402,
+  "long-2000-0.1-3": 2491,
+  "long-2000-0.1-4": 2307,
+  "long-2000-0.1-5": 2274,
+  "long-2000-0.1-6": 2295,
+  "long-2000-0.1-7": 2529,
+  "long-2000-0.5-0": 2529,
+  "long-2000-0.5-1": 2572,
+  "long-2000-0.5-2": 2362,
+  "long-2000-0.5-3": 2380,
+  "long-2000-0.5-4": 2573,
+  "long-2000-0.5-5": 2302,
+  "long-2000-0.5-6": 2624,
+  "long-2000-0.5-7": 2676,
+  "long-2000-0.9-0": 2440,
+  "long-2000-0.9-1": 2394,
+  "long-2000-0.9-2": 2436,
+  "long-2000-0.9-3": 2281,
+  "long-2000-0.9-4": 2320,
+  "long-2000-0.9-5": 2690,
+  "long-2000-0.9-6": 2422,
+  "long-2000-0.9-7": 2610,
+  "long-4000-0.1-0": 4677,
+  "long-4000-0.1-1": 4518,
+  "long-4000-0.1-2": 4673,
+  "long-4000-0.1-3": 4642,
+  "long-4000-0.1-4": 4403,
+  "long-4000-0.1-5": 4594,
+  "long-4000-0.1-6": 4686,
+  "long-4000-0.1-7": 4859,
+  "long-4000-0.5-0": 4786,
+  "long-4000-0.5-1": 4948,
+  "long-4000-0.5-2": 4823,
+  "long-4000-0.5-3": 4652,
+  "long-4000-0.5-4": 4730,
+  "long-4000-0.5-5": 4791,
+  "long-4000-0.5-6": 4608,
+  "long-4000-0.5-7": 4971,
+  "long-4000-0.9-0": 4730,
+  "long-4000-0.9-1": 4649,
+  "long-4000-0.9-2": 4506,
+  "long-4000-0.9-3": 4999,
+  "long-4000-0.9-4": 4655,
+  "long-4000-0.9-5": 4616,
+  "long-4000-0.9-6": 4547,
+  "long-4000-0.9-7": 4588,
+  "long-6500-0.1-0": 7254,
+  "long-6500-0.1-1": 7390,
+  "long-6500-0.1-2": 7672,
+  "long-6500-0.1-3": 7285,
+  "long-6500-0.1-4": 7661,
+  "long-6500-0.1-5": 7949,
+  "long-6500-0.1-6": 7372,
+  "long-6500-0.1-7": 7492,
+  "long-6500-0.5-0": 7653,
+  "long-6500-0.5-1": 7593,
+  "long-6500-0.5-2": 7412,
+  "long-6500-0.5-3": 7347,
+  "long-6500-0.5-4": 7511,
+  "long-6500-0.5-5": 7560,
+  "long-6500-0.5-6": 7822,
+  "long-6500-0.5-7": 7590,
+  "long-6500-0.9-0": 7291,
+  "long-6500-0.9-1": 7539,
+  "long-6500-0.9-2": 7409,
+  "long-6500-0.9-3": 7813,
+  "long-6500-0.9-4": 7771,
+  "long-6500-0.9-5": 7400,
+  "long-6500-0.9-6": 7489,
+  "long-6500-0.9-7": 7350
+ }
+}

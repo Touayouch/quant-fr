@@ -64,3 +64,11 @@ def test_long_context_needle():
     for it in items:
         assert it["gold"] in it["prompt"] and 6000 < len(it["prompt"]) < 12000
     assert b.score_long("Le code est 123 456.", "123456")["correct"] == 1.0
+
+
+def test_tool_call_mistral_without_special_tokens():
+    text = 'Un instant.convertir_devise{"montant": 75.5, "de": "USD", "vers": "EUR"}'
+    gold = {"name": "convertir_devise", "args": {"montant": 75.5, "de": "USD", "vers": "EUR"}}
+    assert b.score_tools(text, gold)["args"] == 1.0
+    assert b.score_tools(text.replace("75.5", "75"), gold)["args"] == 0.0
+    assert b.parse_tool_call("La fonction chercher_client n'est pas disponible.") is None

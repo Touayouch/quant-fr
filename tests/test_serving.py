@@ -26,6 +26,8 @@ def test_command_for_each_profile(tmp_path):
         assert cmd[:3] == ["vllm", "serve", str(tmp_path / profile.directory)]
         assert cmd[cmd.index("--dtype") + 1] == "float16"
         assert cmd[cmd.index("--served-model-name") + 1] == f"quant-fr-{name}"
+        assert "--enable-auto-tool-choice" in cmd
+        assert cmd[cmd.index("--tool-call-parser") + 1] == ("mistral" if "ministral" in name else "hermes")
         if profile.thinking_key:
             kwargs = json.loads(cmd[cmd.index("--default-chat-template-kwargs") + 1])
             assert kwargs == {"enable_thinking": False}
@@ -77,6 +79,11 @@ def fake_server(fail: bool = False):
             chunks.append({"choices": [], "usage": {"completion_tokens": 3}})
             sse = "".join(f"data: {json.dumps(c)}\n\n" for c in chunks) + "data: [DONE]\n\n"
             return httpx.Response(200, text=sse, headers={"content-type": "text/event-stream"})
+        if body.get("tools"):
+            call = {"function": {"name": "chercher_client", "arguments": '{"nom": "Transports Merlin"}'}}
+            return httpx.Response(200, json={"choices": [{"message": {"content": None, "tool_calls": [call]}}]})
+        if body.get("chat_template_kwargs"):
+            return httpx.Response(200, json={"choices": [{"message": {"reasoning": "80 / 0,8", "content": "100 €"}}]})
         if body.get("response_format"):
             content = json.dumps({"nom": "Durand", "ville": "Lyon"})
         else:
@@ -116,7 +123,7 @@ def test_check_api_on_fake_server(monkeypatch):
     monkeypatch.setattr(check_api.httpx, "AsyncClient", lambda **kw: real(transport=fake_server(), **kw))
     results = asyncio.run(check_api.checks("http://x", "k", None))
     assert [ok for _, ok, _ in results] == [True] * len(results), results
-    assert {name for name, _, _ in results} >= {"sortie JSON", "streaming", "refus sans clé", "réponse en français"}
+    assert {name for name, _, _ in results} >= {"sortie JSON", "appel d'outil", "raisonnement", "streaming", "refus sans clé", "réponse en français"}
 
 
 def test_percentile_and_french_detector():

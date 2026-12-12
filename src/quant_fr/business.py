@@ -257,6 +257,15 @@ def parse_tool_call(text: str) -> dict | None:
             return {"name": m.group(1), "arguments": json.loads(m.group(2))}
         except json.JSONDecodeError:
             return None
+    # Mistral une fois les tokens spéciaux retirés par vLLM : nom_outil{...}
+    names = "|".join(t["function"]["name"] for t in TOOLS)
+    m = re.search(rf"\b({names})\s*(?=\{{)", text)
+    if m:
+        try:
+            args, _ = json.JSONDecoder().raw_decode(text, m.end())
+            return {"name": m.group(1), "arguments": args}
+        except json.JSONDecodeError:
+            return None
     for m in re.finditer(r"\{", text):
         depth = 0
         for j in range(m.start(), len(text)):

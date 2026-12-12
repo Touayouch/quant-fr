@@ -41,7 +41,7 @@ pip install httpx
 python scripts/check_api.py --url http://localhost:8000 --api-key "$QUANT_FR_API_KEY"
 ```
 
-Le script contrôle la santé du serveur, la liste des modèles, une réponse en français, la sortie JSON, le streaming, le refus d'une requête sans clé, et les métriques. Chaque ligne doit afficher `OK`.
+Le script contrôle la santé du serveur, la liste des modèles, une réponse en français, la sortie JSON, un appel d'outil, le raisonnement de Qwen3, le streaming, le refus d'une requête sans clé, et les métriques. Chaque ligne doit afficher `OK`.
 
 ## 5. Utiliser
 
@@ -58,6 +58,7 @@ print(r.choices[0].message.content)
 
 - **Nom du modèle :** `quant-fr-<profil>`, par exemple `quant-fr-qwen3-8b`.
 - **Sortie JSON :** `response_format={"type": "json_object"}`, ou un schéma JSON précis avec `{"type": "json_schema", ...}`.
+- **Appels d'outils :** champ `tools` de l'API, comme chez OpenAI, pour les trois modèles.
 - **Raisonnement de Qwen3 :** il est désactivé par défaut (réponses plus rapides). Pour l'activer sur tout le serveur, mettez `QUANT_FR_THINKING=1`. Pour une seule requête, passez `extra_body={"chat_template_kwargs": {"enable_thinking": True}}`.
 
 ## 6. Superviser
