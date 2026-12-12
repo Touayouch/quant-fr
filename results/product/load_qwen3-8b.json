@@ -1,0 +1,51 @@
+{
+  "model": "quant-fr-qwen3-8b",
+  "max_tokens": 256,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 48,
+      "errors": 0,
+      "first_error": "",
+      "seconds": 283.91,
+      "requests_per_s": 0.169,
+      "output_tokens_per_s": 37.6,
+      "ttft_p50": 0.0521508139999014,
+      "ttft_p95": 0.06823704484992277,
+      "latency_p50": 6.7389625135000415,
+      "latency_p95": 6.981913873649876,
+      "user_tok_s_p50": 37.12789354291112,
+      "user_tok_s_p10": 36.87488148513333
+    },
+    {
+      "concurrency": 8,
+      "requests": 48,
+      "errors": 0,
+      "first_error": "",
+      "seconds": 47.3,
+      "requests_per_s": 1.015,
+      "output_tokens_per_s": 225.6,
+      "ttft_p50": 0.12033538349999162,
+      "ttft_p95": 0.25579319779993737,
+      "latency_p50": 8.481610951999983,
+      "latency_p95": 8.601749563200077,
+      "user_tok_s_p50": 30.496164989410087,
+      "user_tok_s_p10": 30.12575872903751
+    },
+    {
+      "concurrency": 32,
+      "requests": 64,
+      "errors": 0,
+      "first_error": "",
+      "seconds": 30.29,
+      "requests_per_s": 2.113,
+      "output_tokens_per_s": 469.7,
+      "ttft_p50": 0.4135117815000058,
+      "ttft_p95": 0.8460277063499916,
+      "latency_p50": 14.808578223500035,
+      "latency_p95": 16.16698548585009,
+      "user_tok_s_p50": 16.65338142246081,
+      "user_tok_s_p10": 16.24277890318826
+    }
+  ]
+}

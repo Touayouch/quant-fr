@@ -183,3 +183,22 @@ Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message syst
 - **Tests métier** (`src/quant_fr/business.py`, `scripts/business_eval.py`, `scripts/kaggle_business.sh`) : cas générés avec une graine fixe, réponses connues, aucune fuite possible dans l'entraînement. Extraction JSON (60 courriels et factures), questions sur un règlement interne (60, dont 12 sans réponse dans le document), appel d'outil (40, 4 outils), information dans un long texte (72, de 2 000 à 6 500 tokens). Pour chaque modèle : 16 bits, 4 bits public (AWQ) et QUANT-FR, écarts appariés avec IC à 95 %.
 - **Test de charge complet** (`scripts/kaggle_loadtest.sh`, `scripts/capacity.py`) : un T4 par modèle, 1 à 64 utilisateurs, usages chat et RAG (documents d'environ 2 000 tokens). Capacité = utilisateurs servis avec un 1er token en moins de 2 s (p95) et au moins 10 tokens/s pour 90 % d'entre eux. Qwen3-4B en 16 bits sert de comparaison.
 - **Fiches des modèles** (`model_cards/`) : résultats, fabrication, utilisation, limites.
+
+## Vérification du serveur sur GPU (2026-12-12, `quant-fr-product-check` v3)
+
+19 min, 0,33 h de quota. vLLM 0.34.0, un T4 par modèle, contexte de 8 192 tokens. Résultats dans `results/product/`.
+
+- `check_api.py` : 7 vérifications sur 7 pour Qwen3-8B et pour Ministral-8B (santé, modèles, français, JSON, streaming, refus sans clé, métriques). Le contenu des requêtes n'apparaît pas dans les journaux du serveur.
+- Questions courtes, 256 tokens au plus, aucune erreur :
+
+| Modèle | Utilisateurs | Tokens/s | 1er token p95 | Tokens/s par utilisateur (médiane) |
+|---|---|---|---|---|
+| Qwen3-8B | 1 | 38 | 0,07 s | 37,1 |
+| Qwen3-8B | 8 | 226 | 0,26 s | 30,5 |
+| Qwen3-8B | 32 | 470 | 0,85 s | 16,7 |
+| Ministral-8B | 1 | 34 | 0,11 s | 33,8 |
+| Ministral-8B | 8 | 152 | 0,55 s | 20,6 |
+| Ministral-8B | 32 | 244 | 2,07 s | 8,4 |
+
+- Ministral-8B sature plus tôt : à 32 utilisateurs, il passe sous les critères de service (1er token en 2 s au plus, 10 tokens/s). Le test de charge complet donnera la limite exacte.
+- Démarrage : environ 10 min entre l'installation et le serveur prêt, sur Kaggle.

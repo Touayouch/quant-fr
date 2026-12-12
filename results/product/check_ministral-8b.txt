@@ -1,0 +1,7 @@
+OK  santé (/health) — HTTP 200
+OK  liste des modèles — quant-fr-ministral-8b
+OK  réponse en français — Un **contrat de travail** fixe les droits et obligations entre un employeur et un salarié, en définissant les conditions
+OK  sortie JSON — {"nom": "Durand", "ville": "Lyon"}
+OK  streaming — 1er token en 0.09 s
+OK  refus sans clé — HTTP 401
+OK  métriques (/metrics) — HTTP 200
