@@ -1,0 +1,9 @@
+OK  santé (/health) — HTTP 200
+OK  liste des modèles — quant-fr-qwen3-8b
+OK  réponse en français — Un contrat de travail définit les conditions de l'emploi entre un employeur et un salarié, comme le salaire, les heures 
+OK  sortie JSON — {"nom": "Durand", "ville": "Lyon"}
+OK  appel d'outil — chercher_client {"nom": "Transports Merlin"}
+OK  raisonnement — 3081 caractères de réflexion, réponse : 'le prix initial avant la remise était **100 €**.\n\nRéponse finale : $\\boxed{100}$'
+OK  streaming — 1er token en 0.06 s
+OK  refus sans clé — HTTP 401
+OK  métriques (/metrics) — HTTP 200

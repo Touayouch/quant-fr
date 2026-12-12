@@ -42,8 +42,23 @@ Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
 vllm serve ./ministral_8b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
-  --tokenizer-mode hf --limit-mm-per-prompt '{"image": 0}'
+  --tokenizer-mode hf --limit-mm-per-prompt '{"image": 0}' \
+  --enable-auto-tool-choice --tool-call-parser mistral
 ```
+
+## Tests métier et capacité
+
+Cas générés en français, notés automatiquement, comparés au modèle 16 bits (écart apparié, IC à 95 %) :
+
+| Tâche | 16 bits | **QUANT-FR** |
+|---|---|---|
+| Extraction JSON exacte (60 cas) | 96,7 % | 95,0 % (−1,7 pt [−5,0 ; 0,0]) |
+| Appel d'outil exact (40 cas) | 82,5 % | 77,5 % (−5,0 pt [−12,5 ; 0,0]) |
+| Questions sur document (60 cas), information dans un long texte (72 cas) | 100 % | 100 % |
+
+Sur les outils, les échecs des deux versions sont des refus de planifier une réunion à une date jugée trop lointaine.
+
+Sur un T4, en chat : 16 utilisateurs simultanés servis, 299 tokens/s au total au maximum.
 
 ## Fabrication
 
@@ -64,6 +79,8 @@ donc retiré avant la calibration.
 - Une seule calibration mesurée (un tirage) : les écarts FR/EN sont à confirmer avec d'autres tirages.
 - Les dialogues de calibration viennent de Qwen3-4B, pas de Ministral.
 - La partie image n'a pas été testée après quantification.
+- Sur T4, la lecture de longs documents est lente : environ 5 s avant le premier mot (p95) pour 2 000 tokens, avec un seul
+  utilisateur.
 - Mesuré sur T4 (fp16) avec vLLM 0.34.0. Les autres moteurs et GPU n'ont pas été testés.
 
 ## Licence

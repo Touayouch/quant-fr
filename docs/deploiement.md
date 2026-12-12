@@ -6,15 +6,15 @@ Ce guide installe un modèle QUANT-FR derrière une **API compatible OpenAI** : 
 
 | Profil | Modèle d'origine | Taille sur disque | Pour qui |
 |---|---|---|---|
-| `qwen3-4b` | Qwen3-4B | 2,7 Go | Petit GPU, tâches simples, beaucoup d'utilisateurs |
-| `qwen3-8b` | Qwen3-8B | 6,1 Go | Usage général, meilleur compromis |
+| `qwen3-4b` | Qwen3-4B | 2,7 Go | Petit GPU, tâches simples, beaucoup d'utilisateurs ; moins sûr pour les appels d'outils |
+| `qwen3-8b` | Qwen3-8B | 6,1 Go | Usage général, appels d'outils, meilleur compromis |
 | `ministral-8b` | Ministral-3-8B-Instruct-2512 | 6,8 Go | Modèle français (Mistral AI), texte seulement |
 
 Les trois sont quantifiés en 4 bits (GPTQ W4A16) avec la recette QUANT-FR : 512 dialogues français et anglais. Les mesures de qualité sont dans [journal.md](journal.md).
 
 ## 2. Matériel et logiciels
 
-- **GPU NVIDIA** de génération Turing ou plus récente (T4, RTX 20xx et suivantes, L4, A10, A100, H100…), avec au moins 8 Go de mémoire pour les modèles 8B, et 16 Go conseillés.
+- **GPU NVIDIA** de génération Turing ou plus récente (T4, RTX 20xx et suivantes, L4, A10, A100, H100…), avec **8 Go de mémoire pour `qwen3-4b`** et **16 Go pour les modèles 8B**. Avec 8 Go, `qwen3-8b` ne démarre pas avec le contexte par défaut : vLLM estime qu'il faudrait descendre vers 6 000 tokens (`QUANT_FR_MAX_MODEL_LEN`), ce que nous n'avons pas testé.
 - **Pilote NVIDIA** récent, **Docker** et le **NVIDIA Container Toolkit** (pour que Docker voie le GPU).
 - 20 Go de disque libre : l'image vLLM, plus les modèles.
 

@@ -9,7 +9,8 @@ tags: [gptq, w4a16, 4-bit, vllm, french, llm-compressor]
 # QUANT-FR Qwen3-4B (GPTQ W4A16)
 
 Version 4 bits de [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), calibrée pour le français.
-Poids en 4 bits (groupes de 128), activations en 16 bits. Elle tient sur un GPU de 8 Go.
+Poids en 4 bits (groupes de 128), activations en 16 bits. Elle tient dans la mémoire d'un GPU de 8 Go
+(vérifié sur un T4 limité à 7,2 Go, contexte de 8 192 tokens).
 
 *English summary: 4-bit GPTQ (W4A16) version of Qwen3-4B, calibrated on French + English chat data. It changes
 fewer tokens than the public 4-bit versions, in French and in English (see the table below).*
@@ -45,8 +46,22 @@ Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
 vllm serve ./qwen3_4b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
-  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}'
+  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --enable-auto-tool-choice --tool-call-parser hermes
 ```
+
+## Tests métier et capacité
+
+Cas générés en français, notés automatiquement, comparés au modèle 16 bits (écart apparié, IC à 95 %) :
+
+| Tâche | 16 bits | AWQ public | **QUANT-FR** |
+|---|---|---|---|
+| Extraction JSON exacte (60 cas) | 68,3 % | 70,0 % | 65,0 % (−3,3 pt [−8,3 ; 0,0]) |
+| Appel d'outil exact (40 cas) | 97,5 % | 92,5 % | 87,5 % (**−10,0 pt** [−20,0 ; −2,5]) |
+| Questions sur document (60 cas), information dans un long texte (72 cas) | 100 % | 100 % | 100 % |
+
+Sur un T4, en chat : 64 utilisateurs simultanés servis (maximum testé), 819 tokens/s au total contre 608 en 16 bits ;
+avec un seul utilisateur, 66 tokens/s contre 28.
 
 ## Fabrication
 
@@ -61,9 +76,12 @@ vllm serve ./qwen3_4b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
 ## Limites
 
 - Comme toute version 4 bits, le modèle s'écarte un peu du 16 bits (environ 5,5 % des tokens en réponse imposée).
+- Sur T4, la lecture de longs documents est lente : environ 4 s avant le premier mot (p95) pour 2 000 tokens, avec un seul
+  utilisateur.
+- **Appels d'outils moins sûrs qu'en 16 bits** (voir plus haut) : pour cet usage, préférez QUANT-FR Qwen3-8B.
 - Mesuré sur T4 (fp16) avec vLLM 0.34.0. Les autres moteurs et GPU n'ont pas été testés.
 - Mesures en français et en anglais seulement.
-- Le mode « thinking » de Qwen3 fonctionne mais n'a pas été évalué : le serveur QUANT-FR le désactive par défaut.
+- Le mode « thinking » de Qwen3 fonctionne (vérifié sur une question), mais sa qualité n'a pas été évaluée : le serveur QUANT-FR le désactive par défaut.
 
 ## Licence
 

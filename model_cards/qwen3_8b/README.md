@@ -10,6 +10,7 @@ tags: [gptq, w4a16, 4-bit, vllm, french, llm-compressor]
 
 Version 4 bits de [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B), calibrée pour le français.
 Poids en 4 bits (groupes de 128), activations en 16 bits. Servie par vLLM, elle tient sur un seul GPU de 16 Go.
+Un GPU de 8 Go ne suffit pas avec un contexte de 8 192 tokens.
 
 *English summary: 4-bit GPTQ (W4A16) version of Qwen3-8B, calibrated on French + English chat data. It keeps
 French closer to the 16-bit model than the public 4-bit versions do (see the tables below).*
@@ -44,8 +45,22 @@ Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
 vllm serve ./qwen3_8b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
-  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}'
+  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --enable-auto-tool-choice --tool-call-parser hermes
 ```
+
+## Tests métier et capacité
+
+Cas générés en français, notés automatiquement, comparés au modèle 16 bits (écart apparié, IC à 95 %) :
+
+| Tâche | 16 bits | AWQ public | **QUANT-FR** |
+|---|---|---|---|
+| Extraction JSON exacte (60 cas) | 86,7 % | 66,7 % (−20,0 pt [−30,0 ; −10,0]) | **83,3 %** (−3,3 pt [−8,3 ; 0,0]) |
+| Appel d'outil exact (40 cas) | 100 % | 97,5 % | **100 %** |
+| Questions sur document (60 cas), information dans un long texte (72 cas) | 100 % | 100 % | 100 % |
+
+Sur un T4, en chat : 64 utilisateurs simultanés servis (maximum testé, à la limite des 10 tokens/s par utilisateur),
+606 tokens/s au total.
 
 ## Fabrication
 
@@ -60,9 +75,11 @@ vllm serve ./qwen3_8b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
 ## Limites
 
 - Comme toute version 4 bits, le modèle s'écarte un peu du 16 bits (environ 5 % des tokens en réponse imposée).
+- Sur T4, la lecture de longs documents est lente : environ 5 s avant le premier mot (p95) pour 2 000 tokens, avec un seul
+  utilisateur.
 - Mesuré sur T4 (fp16) avec vLLM 0.34.0. Les autres moteurs et GPU n'ont pas été testés.
 - Mesures en français et en anglais seulement.
-- Le mode « thinking » de Qwen3 fonctionne mais n'a pas été évalué : le serveur QUANT-FR le désactive par défaut.
+- Le mode « thinking » de Qwen3 fonctionne (vérifié sur une question), mais sa qualité n'a pas été évaluée : le serveur QUANT-FR le désactive par défaut.
 
 ## Licence
 

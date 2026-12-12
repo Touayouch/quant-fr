@@ -252,3 +252,11 @@ Questions sur document et information dans un long texte : 100 % partout. Ces de
 - **Ministral :** ses échecs sur les outils sont des refus de planifier une réunion à une date jugée trop lointaine (2027), dans les deux versions.
 - **Notation corrigée après coup :** vLLM retire le marqueur `[TOOL_CALLS]` de Ministral, et ses appels étaient tous comptés faux (0 % pour les deux versions). Les réponses enregistrées ont été renotées (`scripts/business_rescore.py`) ; les scores des Qwen n'ont pas changé.
 - **Manque trouvé dans le serveur :** les appels d'outils n'étaient pas activés dans `quant_fr.serve`. Ajoutés pour les trois modèles, avec un contrôle dans `check_api.py`. À vérifier sur GPU (`scripts/kaggle_v1_check.sh`).
+
+## Dernière vérification du serveur (2026-12-12, `quant-fr-v1-check` v1)
+
+29 min. Résultats dans `results/v1/`.
+
+- **Appels d'outils et raisonnement par l'API : vérifiés.** `check_api.py` passe en entier : 9 contrôles pour Qwen3-4B et Qwen3-8B, 8 pour Ministral-8B (pas de mode raisonnement).
+- **GPU de 8 Go, simulé** en limitant vLLM à 7,2 Go sur un T4 (contexte de 8 192 tokens) : Qwen3-4B fonctionne (63 tokens/s à 1 utilisateur, 488 à 16). **Qwen3-8B ne démarre pas** : il reste 0,84 Go pour le cache au lieu de 1,12 Go. vLLM estime le contexte possible à 6 080 tokens, non testé. Le guide disait à tort que 8 Go suffisaient pour les 8B : corrigé.
+- Tailles des modèles 16 bits vérifiées sur Hugging Face : 8,0 Go (Qwen3-4B) et 16,4 Go (Qwen3-8B).
