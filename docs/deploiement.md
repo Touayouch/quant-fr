@@ -75,6 +75,16 @@ python scripts/load_test.py --url http://localhost:8000 --api-key "$QUANT_FR_API
 
 Le tableau final donne, pour chaque nombre d'utilisateurs simultanés, les tokens générés par seconde et les temps de réponse (médiane et 95e percentile). Pour tester avec vos propres questions, passez un fichier JSONL avec un champ `prompt` par ligne (`--prompts`).
 
+**Repères mesurés sur un T4 (16 Go)**, pour des questions courtes. « Servis » : premier mot en 2 s au plus (p95) et au moins 10 tokens/s pour 90 % des utilisateurs.
+
+| Profil | Utilisateurs simultanés servis | Tokens/s au total, 64 utilisateurs |
+|---|---|---|
+| `qwen3-4b` | 64 (maximum testé) | 819 |
+| `qwen3-8b` | 64 (maximum testé, à la limite) | 606 |
+| `ministral-8b` | 16 | 299 |
+
+**Le T4 ne convient pas aux longs documents.** Avec environ 2 000 tokens à lire par question, le premier mot arrive en 4 à 5 s (p95) pour un seul utilisateur, et en 23 à 31 s pour 8. Pour interroger des documents, prévoyez un GPU plus récent et mesurez-le avec `--prompts` : nous ne l'avons pas encore testé.
+
 ## 8. Réglages
 
 | Variable | Défaut | Rôle |
@@ -99,4 +109,4 @@ Pour lancer sans Docker (vLLM déjà installé) : `pip install -e .` puis `QUANT
 
 - **Une perte de qualité existe, même si elle est faible :** environ 5 à 7 % des tokens diffèrent de ceux du modèle d'origine, et les mesures sont dans le journal. Testez sur vos propres cas avant la mise en production.
 - **Ministral est servi en texte seulement :** la partie image n'est pas activée.
-- **Sur les GPU Turing (T4),** les calculs se font en float16. Sur des GPU plus récents, la vitesse est meilleure mais les réglages restent les mêmes.
+- **Sur les GPU Turing (T4),** les calculs se font en float16 et la lecture de longs documents est lente (voir §7). Les GPU plus récents utilisent les mêmes réglages, mais nous n'y avons pas mesuré la vitesse.

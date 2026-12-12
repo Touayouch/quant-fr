@@ -202,3 +202,32 @@ Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message syst
 
 - Ministral-8B sature plus tôt : à 32 utilisateurs, il passe sous les critères de service (1er token en 2 s au plus, 10 tokens/s). Le test de charge complet donnera la limite exacte.
 - Démarrage : environ 10 min entre l'installation et le serveur prêt, sur Kaggle.
+
+## Test de charge (2026-12-12, `quant-fr-loadtest` v1)
+
+1 h 40, vLLM 0.34.0, un T4 par modèle, contexte de 8 192 tokens, 1 à 64 utilisateurs simultanés, 0 erreur. Résultats dans `results/load/`.
+
+**Chat** (questions courtes, environ 210 à 230 tokens générés par réponse) :
+
+| Modèle | Utilisateurs servis | Tokens/s à 1 utilisateur | Tokens/s à 64 | 1er token p95 à 64 |
+|---|---|---|---|---|
+| Qwen3-4B 16 bits | 64 | 28 | 608 | 0,98 s |
+| Qwen3-4B QUANT-FR | 64 | 66 | 819 | 0,98 s |
+| Qwen3-8B QUANT-FR | 64 | 39 | 606 | 1,61 s |
+| Ministral-8B QUANT-FR | 16 | 36 | 299 | 3,95 s |
+
+- 64 est le plus haut niveau testé. Qwen3-8B y est à la limite : 10,2 tokens/s pour 90 % des utilisateurs, pour un seuil de 10.
+- Gain du 4 bits sur Qwen3-4B : débit × 2,4 avec un utilisateur, × 1,35 avec 64. Le nombre d'utilisateurs servis n'est pas départagé (64 dans les deux cas).
+
+**Longs documents** (environ 2 000 à 2 500 tokens lus, réponse d'environ 7 tokens) : **aucun modèle ne tient les critères sur T4, même avec un seul utilisateur.**
+
+| Modèle | Requêtes/s | 1er token p95, 1 utilisateur | 1er token p95, 8 utilisateurs |
+|---|---|---|---|
+| Qwen3-4B 16 bits | 0,29 | 3,8 s | 22,8 s |
+| Qwen3-4B QUANT-FR | 0,29 | 4,0 s | 23,5 s |
+| Qwen3-8B QUANT-FR | 0,23 | 5,0 s | 30,0 s |
+| Ministral-8B QUANT-FR | 0,23 | 5,0 s | 30,9 s |
+
+- Le goulot est la lecture du document, pas la génération : environ 1 requête toutes les 3 à 4 s, quel que soit le nombre d'utilisateurs. Le 4 bits n'y change rien (4B : même débit qu'en 16 bits).
+- Cause probable, non vérifiée : sur T4, vLLM choisit l'attention `TRITON_ATTN` (journaux du serveur), faute de FlashAttention, qui demande un GPU Ampere ou plus récent. Pas de mesure sur un tel GPU.
+- Les tokens/s de cet usage ne veulent rien dire : les réponses sont trop courtes. Seuls les requêtes/s et le temps avant le premier token comptent.
