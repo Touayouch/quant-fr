@@ -17,14 +17,26 @@ DRAFTER=$(dirname "$(find /kaggle/input -maxdepth 6 -name model.safetensors -pat
 [ -n "$Q4" ] && [ -f "$DRAFTER/config.json" ] || { echo "=> entrées introuvables : modèle « $Q4 », drafter « $DRAFTER »"; exit 1; }
 echo "=> modèle 4 bits : $Q4 ; drafter : $DRAFTER"
 
+# Fréquence, température et bridage des GPU toutes les 10 s : la v1 a donné une référence 16 bits faussée.
+nvidia-smi --query-gpu=timestamp,index,clocks.sm,clocks.max.sm,temperature.gpu,power.draw,utilization.gpu,clocks_throttle_reasons.active \
+  --format=csv,noheader -l 10 > "$LOG/gpu.csv" 2>&1 &
+smi=$!
+
 run() { # gpu nom cible [drafter]
   local d=(); [ -n "${4:-}" ] && d=(--drafter "$4")
+  mkdir -p "$R/gpu$1"
   CUDA_VISIBLE_DEVICES=$1 timeout 60m /tmp/env/bin/python scripts/speed.py --name "$2" --target "$3" "${d[@]}" \
-    --out "$R" > "$LOG/speed_$2.txt" 2>&1 < /dev/null
-  echo "=> $2 : code $? à ${SECONDS} s"; grep -h "=>" "$LOG/speed_$2.txt"
+    --out "$R/gpu$1" > "$LOG/speed_gpu$1_$2.txt" 2>&1 < /dev/null
+  echo "=> gpu $1, $2 : code $? à ${SECONDS} s"; grep -h "=>" "$LOG/speed_gpu$1_$2.txt"
 }
-{ run 0 fp16 Qwen/Qwen3-4B; run 0 fp16_e4b Qwen/Qwen3-4B "$DRAFTER"; } &
-{ run 1 q4 "$Q4"; run 1 q4_e4b "$Q4" "$DRAFTER"; } &
-wait
-/tmp/env/bin/python scripts/speed_summary.py "$R" --base fp16 | tee "$R/summary.md"
+# Chaque configuration est mesurée deux fois, une par GPU, dans l'ordre inverse.
+{ run 0 fp16 Qwen/Qwen3-4B; run 0 fp16_e4b Qwen/Qwen3-4B "$DRAFTER"; run 0 q4 "$Q4"; run 0 q4_e4b "$Q4" "$DRAFTER"; } &
+c1=$!
+{ run 1 q4_e4b "$Q4" "$DRAFTER"; run 1 q4 "$Q4"; run 1 fp16_e4b Qwen/Qwen3-4B "$DRAFTER"; run 1 fp16 Qwen/Qwen3-4B; } &
+c2=$!
+wait "$c1" "$c2"
+kill $smi 2>/dev/null
+for g in 0 1; do
+  echo "### GPU $g"; /tmp/env/bin/python scripts/speed_summary.py "$R/gpu$g" --base fp16; echo
+done | tee "$R/summary.md"
 echo "=> fini à ${SECONDS} s"
