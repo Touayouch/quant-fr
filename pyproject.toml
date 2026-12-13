@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quant-fr"
-version = "0.2.0"
+version = "1.0.0"
 description = "LLM quantifiés en 4 bits et calibrés pour le français : recettes et mesures."
 readme = "readme.md"
 license = "Apache-2.0"

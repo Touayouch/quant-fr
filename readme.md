@@ -36,6 +36,7 @@ Chaque modèle est comparé à sa version 16 bits d'origine, sur les mêmes ques
 - **La langue de calibration compte, avec GPTQ.** Sur Qwen3-4B, calibrer en français et en anglais plutôt qu'en anglais seul divise par 2,3 la perte en français, sans coût mesurable en anglais. Avec AWQ, l'effet est presque nul.
 - **Les versions 4 bits publiques de Qwen3 n'abîment pas plus le français que l'anglais.** C'était notre hypothèse de départ, et elle n'est pas confirmée. Seul Ministral, calibré en anglais seul, perd davantage en français.
 - **512 dialogues suffisent.** Passer à 2 048 n'apporte rien de mesurable (un seul tirage).
+- **Le décodage spéculatif se cumule avec le 4 bits.** Avec un drafter EAGLE-FR, Qwen3-4B QUANT-FR gagne encore environ 60 % de débit pour une question à la fois, et 12 % pour 32. Mesure hors ligne : le drafter n'est pas intégré au serveur.
 - **Sur des cas d'entreprise :** Qwen3-8B QUANT-FR extrait 83 % des factures sans aucune erreur, contre 87 % en 16 bits et 67 % pour l'AWQ public. Les questions sur document sont réussies à 100 % par toutes les versions.
 
 ## Limites

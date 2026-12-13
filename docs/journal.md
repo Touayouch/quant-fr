@@ -260,3 +260,23 @@ Questions sur document et information dans un long texte : 100 % partout. Ces de
 - **Appels d'outils et raisonnement par l'API : vérifiés.** `check_api.py` passe en entier : 9 contrôles pour Qwen3-4B et Qwen3-8B, 8 pour Ministral-8B (pas de mode raisonnement).
 - **GPU de 8 Go, simulé** en limitant vLLM à 7,2 Go sur un T4 (contexte de 8 192 tokens) : Qwen3-4B fonctionne (63 tokens/s à 1 utilisateur, 488 à 16). **Qwen3-8B ne démarre pas** : il reste 0,84 Go pour le cache au lieu de 1,12 Go. vLLM estime le contexte possible à 6 080 tokens, non testé. Le guide disait à tort que 8 Go suffisaient pour les 8B : corrigé.
 - Tailles des modèles 16 bits vérifiées sur Hugging Face : 8,0 Go (Qwen3-4B) et 16,4 Go (Qwen3-8B).
+
+## Q-E5 — 4 bits et drafter EAGLE-FR (2026-12-12 et 13, `quant-fr-qe5` v1 et v2)
+
+Qwen3-4B, MT-Bench 1er tour, 40 questions par langue, 256 tokens au plus, greedy, k = 3, vLLM 0.34.0 sur T4. Chaque configuration est mesurée deux fois dans la v2, une par GPU, dans l'ordre inverse. Résultats dans `results/qe5/`.
+
+Tokens/s en français (GPU 0 / GPU 1) :
+
+| Configuration | Batch 1 | Batch 8 | Batch 32 | τ |
+|---|---|---|---|---|
+| 16 bits | non retenu (voir plus bas) | 145 / 149 | 271 / 279 | |
+| 16 bits + drafter | 47 / 48 | 204 / 212 | 379 / 422 | 2,32 |
+| QUANT-FR | 61 / 60 | 313 / 313 | 480 / 487 | |
+| **QUANT-FR + drafter** | **96 / 97** | **369 / 365** | **540 / 540** | 2,29 |
+
+- **Q5 : oui, le drafter garde son efficacité avec une cible 4 bits** (τ 2,29 contre 2,32 en FR, 2,43 contre 2,45 en EN), sans être réentraîné.
+- **Gain du drafter sur QUANT-FR en français :** environ +60 % en batch 1, +17 % en batch 8, +12 % en batch 32. En anglais : +67 %, +22 %, +14 %.
+- **4 bits et drafter ensemble contre le 16 bits seul, en français :** × 2,5 en batch 8, × 1,9 à 2,0 en batch 32.
+- **Batch 1 en 16 bits : non retenu.** Le débit va de 7 à 17 tokens/s selon la mesure (13 dans la v1, 28 dans le test de charge). Les relevés montrent des T4 bridés par leur limite de puissance (`clocks_throttle_reasons` = 0x4, environ 66 W) : la fréquence tombe à 300–390 MHz sur 1 590, contre environ 960 MHz pour le 4 bits. Les gains calculés contre cette valeur seraient gonflés. Le « × 2,4 avec un utilisateur » du test de charge est à prendre avec la même réserve.
+- **Sorties avec et sans drafter :** identiques mot pour mot à 94 % en 4 bits et 78 % en 16 bits. En 4 bits, deux sessions **sans** drafter diffèrent elles aussi (v1 contre v2 : 55 réponses identiques sur 80) : l'écart est donc compatible avec des arrondis de calcul en fp16, sans que ce soit prouvé.
+- Le drafter n'est pas intégré au serveur QUANT-FR : mesure hors ligne seulement.

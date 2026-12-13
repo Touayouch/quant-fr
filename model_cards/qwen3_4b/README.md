@@ -61,7 +61,10 @@ Cas générés en français, notés automatiquement, comparés au modèle 16 bit
 | Questions sur document (60 cas), information dans un long texte (72 cas) | 100 % | 100 % | 100 % |
 
 Sur un T4, en chat : 64 utilisateurs simultanés servis (maximum testé), 819 tokens/s au total contre 608 en 16 bits ;
-avec un seul utilisateur, 66 tokens/s contre 28.
+avec un seul utilisateur, 66 tokens/s.
+
+Avec le drafter EAGLE-FR (décodage spéculatif, mesure hors ligne), le débit en français monte encore d'environ 60 % pour
+une seule question à la fois, et de 12 % pour 32 (`results/qe5/`). Ce drafter n'est pas fourni avec le modèle.
 
 ## Fabrication
 
