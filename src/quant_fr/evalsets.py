@@ -13,10 +13,14 @@ REVISIONS = {
     "wmt/wmt14": "b199e406369ec1b7634206d3ded5ba45de2fe696",
     "bofenghuang/mt-bench-french": "74e82855baff0bef4569d4cf8c0b444fd1c1b2cc",
 }
-MT_BENCH_EN_URL = "https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/data/mt_bench/question.jsonl"
+MT_BENCH_EN_URL = (
+    "https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/data/mt_bench/question.jsonl"
+)
 MC_TEMPLATE = {
-    "fr": "{context}Question : {question}\nA. {a}\nB. {b}\nC. {c}\nD. {d}\n\nRéponds uniquement par la lettre de la bonne réponse.",
-    "en": "{context}Question: {question}\nA. {a}\nB. {b}\nC. {c}\nD. {d}\n\nAnswer only with the letter of the correct option.",
+    "fr": "{context}Question : {question}\nA. {a}\nB. {b}\nC. {c}\nD. {d}\n\n"
+    "Réponds uniquement par la lettre de la bonne réponse.",
+    "en": "{context}Question: {question}\nA. {a}\nB. {b}\nC. {c}\nD. {d}\n\n"
+    "Answer only with the letter of the correct option.",
 }
 
 
@@ -48,14 +52,16 @@ def mt_bench(lang: str) -> dict[str, str]:
 def news_documents(lang: str, sentences: int = 10) -> dict[str, str]:
     """newstest2014 : blocs de phrases consécutives, alignés entre les deux langues."""
     rows = [r["translation"][lang] for r in _parquet("wmt/wmt14", "fr-en/test-00000-of-00001.parquet")]
-    return {str(i): " ".join(rows[i:i + sentences]) for i in range(0, len(rows) - sentences + 1, sentences)}
+    return {str(i): " ".join(rows[i : i + sentences]) for i in range(0, len(rows) - sentences + 1, sentences)}
 
 
 def translation(n: int = 300, sentences: int = 3) -> dict[str, dict]:
     rows = [r["translation"] for r in _parquet("wmt/wmt14", "fr-en/test-00000-of-00001.parquet")]
     step = len(rows) // n
-    return {str(i): {lang: " ".join(r[lang] for r in rows[i:i + sentences]) for lang in LANGS}
-            for i in range(0, n * step, step)}
+    return {
+        str(i): {lang: " ".join(r[lang] for r in rows[i : i + sentences]) for lang in LANGS}
+        for i in range(0, n * step, step)
+    }
 
 
 def multiple_choice(name: str, lang: str) -> dict[str, dict]:
@@ -64,13 +70,23 @@ def multiple_choice(name: str, lang: str) -> dict[str, dict]:
     if name == "belebele":
         code = {"fr": "fra_Latn", "en": "eng_Latn"}[lang]
         for r in _jsonl(_file("facebook/belebele", f"data/{code}.jsonl").read_text(encoding="utf-8")):
-            prompt = MC_TEMPLATE[lang].format(context=r["flores_passage"] + "\n\n", question=r["question"], a=r["mc_answer1"],
-                                              b=r["mc_answer2"], c=r["mc_answer3"], d=r["mc_answer4"])
-            out[f"{r['link']}#{r['question_number']}"] = {"prompt": prompt, "answer": "ABCD"[int(r["correct_answer_num"]) - 1]}
+            prompt = MC_TEMPLATE[lang].format(
+                context=r["flores_passage"] + "\n\n",
+                question=r["question"],
+                a=r["mc_answer1"],
+                b=r["mc_answer2"],
+                c=r["mc_answer3"],
+                d=r["mc_answer4"],
+            )
+            out[f"{r['link']}#{r['question_number']}"] = {
+                "prompt": prompt,
+                "answer": "ABCD"[int(r["correct_answer_num"]) - 1],
+            }
     elif name == "mmlu":
         for r in _parquet("CohereLabs/Global-MMLU-Lite", f"{lang}/test-00000-of-00001.parquet"):
-            prompt = MC_TEMPLATE[lang].format(context="", question=r["question"], a=r["option_a"], b=r["option_b"],
-                                              c=r["option_c"], d=r["option_d"])
+            prompt = MC_TEMPLATE[lang].format(
+                context="", question=r["question"], a=r["option_a"], b=r["option_b"], c=r["option_c"], d=r["option_d"]
+            )
             out[r["sample_id"]] = {"prompt": prompt, "answer": r["answer"]}
     else:
         raise KeyError(name)

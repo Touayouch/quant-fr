@@ -179,9 +179,9 @@ Recette QUANT-FR : GPTQ W4A16, 512 dialogues régénérés FR + EN, message syst
 
 ## Préparé pour la semaine du 12/12 (sans GPU)
 
-- **Q-E5** (`scripts/speed.py`, `scripts/kaggle_qe5.sh`) : Qwen3-4B en 16 bits et QUANT-FR 4 bits, chacun avec et sans le drafter EAGLE-FR E4b (dataset privé `quant-fr-drafter-e4b`). MT-Bench 1er tour, 40 questions par langue, batch 1, 8 et 32, k = 3, mêmes réglages que le §3.7 d'EAGLE-FR. Mesures : tokens/s, τ, et sortie identique avec et sans drafter.
-- **Tests métier** (`src/quant_fr/business.py`, `scripts/business_eval.py`, `scripts/kaggle_business.sh`) : cas générés avec une graine fixe, réponses connues, aucune fuite possible dans l'entraînement. Extraction JSON (60 courriels et factures), questions sur un règlement interne (60, dont 12 sans réponse dans le document), appel d'outil (40, 4 outils), information dans un long texte (72, de 2 000 à 6 500 tokens). Pour chaque modèle : 16 bits, 4 bits public (AWQ) et QUANT-FR, écarts appariés avec IC à 95 %.
-- **Test de charge complet** (`scripts/kaggle_loadtest.sh`, `scripts/capacity.py`) : un T4 par modèle, 1 à 64 utilisateurs, usages chat et RAG (documents d'environ 2 000 tokens). Capacité = utilisateurs servis avec un 1er token en moins de 2 s (p95) et au moins 10 tokens/s pour 90 % d'entre eux. Qwen3-4B en 16 bits sert de comparaison.
+- **Q-E5** (`scripts/speed.py`, `kaggle/qe5.sh`) : Qwen3-4B en 16 bits et QUANT-FR 4 bits, chacun avec et sans le drafter EAGLE-FR E4b (dataset privé `quant-fr-drafter-e4b`). MT-Bench 1er tour, 40 questions par langue, batch 1, 8 et 32, k = 3, mêmes réglages que le §3.7 d'EAGLE-FR. Mesures : tokens/s, τ, et sortie identique avec et sans drafter.
+- **Tests métier** (`src/quant_fr/business/`, `scripts/business_eval.py`, `kaggle/business.sh`) : cas générés avec une graine fixe, réponses connues, aucune fuite possible dans l'entraînement. Extraction JSON (60 courriels et factures), questions sur un règlement interne (60, dont 12 sans réponse dans le document), appel d'outil (40, 4 outils), information dans un long texte (72, de 2 000 à 6 500 tokens). Pour chaque modèle : 16 bits, 4 bits public (AWQ) et QUANT-FR, écarts appariés avec IC à 95 %.
+- **Test de charge complet** (`kaggle/loadtest.sh`, `scripts/capacity.py`) : un T4 par modèle, 1 à 64 utilisateurs, usages chat et RAG (documents d'environ 2 000 tokens). Capacité = utilisateurs servis avec un 1er token en moins de 2 s (p95) et au moins 10 tokens/s pour 90 % d'entre eux. Qwen3-4B en 16 bits sert de comparaison.
 - **Fiches des modèles** (`model_cards/`) : résultats, fabrication, utilisation, limites.
 
 ## Vérification du serveur sur GPU (2026-12-12, `quant-fr-product-check` v3)
@@ -251,7 +251,7 @@ Questions sur document et information dans un long texte : 100 % partout. Ces de
 - **Extraction :** toutes les erreurs portent sur le champ « client » (ville ajoutée au nom, ou prénom du destinataire). Montants, dates, numéros et villes sont tous justes. La notation est stricte : « Bâtir Ouest — Reims » compte comme une erreur.
 - **Ministral :** ses échecs sur les outils sont des refus de planifier une réunion à une date jugée trop lointaine (2027), dans les deux versions.
 - **Notation corrigée après coup :** vLLM retire le marqueur `[TOOL_CALLS]` de Ministral, et ses appels étaient tous comptés faux (0 % pour les deux versions). Les réponses enregistrées ont été renotées (`scripts/business_rescore.py`) ; les scores des Qwen n'ont pas changé.
-- **Manque trouvé dans le serveur :** les appels d'outils n'étaient pas activés dans `quant_fr.serve`. Ajoutés pour les trois modèles, avec un contrôle dans `check_api.py`. À vérifier sur GPU (`scripts/kaggle_v1_check.sh`).
+- **Manque trouvé dans le serveur :** les appels d'outils n'étaient pas activés dans `quant_fr.serve`. Ajoutés pour les trois modèles, avec un contrôle dans `check_api.py`. À vérifier sur GPU (`kaggle/server_check.sh`).
 
 ## Dernière vérification du serveur (2026-12-12, `quant-fr-v1-check` v1)
 

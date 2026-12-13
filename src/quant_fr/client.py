@@ -23,11 +23,19 @@ def headers(api_key: str | None) -> dict[str, str]:
     return {"Authorization": f"Bearer {api_key}"} if api_key else {}
 
 
-async def stream_chat(client: httpx.AsyncClient, model: str, messages: list[dict], max_tokens: int = 256,
-                      **extra) -> Result:
+async def stream_chat(
+    client: httpx.AsyncClient, model: str, messages: list[dict], max_tokens: int = 256, **extra
+) -> Result:
     """Une requête en streaming ; le nombre de tokens vient du champ usage renvoyé à la fin."""
-    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.0, "stream": True,
-            "stream_options": {"include_usage": True}, **extra}
+    body = {
+        "model": model,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": 0.0,
+        "stream": True,
+        "stream_options": {"include_usage": True},
+        **extra,
+    }
     t0 = time.perf_counter()
     res = Result(ok=False)
     parts: list[str] = []
@@ -45,7 +53,9 @@ async def stream_chat(client: httpx.AsyncClient, model: str, messages: list[dict
                 chunk = json.loads(data)
                 for choice in chunk.get("choices") or []:
                     delta = choice.get("delta") or {}
-                    piece = (delta.get("content") or "") + (delta.get("reasoning_content") or delta.get("reasoning") or "")
+                    piece = (delta.get("content") or "") + (
+                        delta.get("reasoning_content") or delta.get("reasoning") or ""
+                    )
                     if piece:
                         if res.ttft is None:
                             res.ttft = time.perf_counter() - t0

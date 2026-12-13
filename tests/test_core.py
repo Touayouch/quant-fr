@@ -12,8 +12,16 @@ def root(tmp_path):
     for lang, name in SHARD_DIRS.items():
         d = tmp_path / "regen" / name
         d.mkdir(parents=True)
-        rows = [{"id": f"{lang}-{i}", "lang": lang, "prompt": "p", "response": "r",
-                 "finish_reason": "length" if i == 0 else "stop"} for i in range(21)]
+        rows = [
+            {
+                "id": f"{lang}-{i}",
+                "lang": lang,
+                "prompt": "p",
+                "response": "r",
+                "finish_reason": "length" if i == 0 else "stop",
+            }
+            for i in range(21)
+        ]
         (d / "shard_00000.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
     return tmp_path
 
@@ -54,8 +62,11 @@ def test_paired_stats():
 
 
 def test_merge_seeds():
-    runs = {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g_s0": {"nll": {"fr": {"a": 1.0}}, "mmlu": {"fr": {"a": 1.0}}},
-            "g_s1": {"nll": {"fr": {"a": 3.0}}}}
+    runs = {
+        "fp16": {"nll": {"fr": {"a": 1.0}}},
+        "g_s0": {"nll": {"fr": {"a": 1.0}}, "mmlu": {"fr": {"a": 1.0}}},
+        "g_s1": {"nll": {"fr": {"a": 3.0}}},
+    }
     assert merge_seeds(runs) == {"fp16": {"nll": {"fr": {"a": 1.0}}}, "g": {"nll": {"fr": {"a": 2.0}}}}
 
 

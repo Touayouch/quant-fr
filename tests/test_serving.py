@@ -1,17 +1,13 @@
 import asyncio
 import json
-import sys
-from pathlib import Path
 
+import check_api
 import httpx
+import load_test
 import pytest
 
 from quant_fr.client import percentile, stream_chat
 from quant_fr.serve import PROFILES, ConfigError, build_command, server_env
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import check_api  # noqa: E402
-import load_test  # noqa: E402
 
 
 def env(**kw):
@@ -61,6 +57,7 @@ def test_key_goes_through_environment_only():
 
 # --- Faux serveur compatible OpenAI, pour tester les clients sans GPU ---
 
+
 def fake_server(fail: bool = False):
     def handler(request: httpx.Request) -> httpx.Response:
         if request.headers.get("authorization") != "Bearer k" and request.url.path.startswith("/v1"):
@@ -87,32 +84,41 @@ def fake_server(fail: bool = False):
         if body.get("response_format"):
             content = json.dumps({"nom": "Durand", "ville": "Lyon"})
         else:
-            content = "Le contrat de travail fixe les droits et les devoirs du salarié et de l'employeur pour la durée de l'emploi."
+            content = "Le contrat de travail fixe les droits et les devoirs du salarié et de l'employeur."
         return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
     return httpx.MockTransport(handler)
 
 
 def test_stream_chat_measures_tokens_and_ttft():
     async def go():
-        async with httpx.AsyncClient(transport=fake_server(), base_url="http://x", headers={"Authorization": "Bearer k"}) as c:
+        async with httpx.AsyncClient(
+            transport=fake_server(), base_url="http://x", headers={"Authorization": "Bearer k"}
+        ) as c:
             return await stream_chat(c, "m", [{"role": "user", "content": "salut"}])
+
     res = asyncio.run(go())
     assert res.ok and res.text == "Bonjour à tous" and res.output_tokens == 3 and res.ttft is not None
 
 
 def test_stream_chat_reports_http_errors():
     async def go():
-        async with httpx.AsyncClient(transport=fake_server(fail=True), base_url="http://x",
-                                     headers={"Authorization": "Bearer k"}) as c:
+        async with httpx.AsyncClient(
+            transport=fake_server(fail=True), base_url="http://x", headers={"Authorization": "Bearer k"}
+        ) as c:
             return await stream_chat(c, "m", [{"role": "user", "content": "salut"}])
+
     res = asyncio.run(go())
     assert not res.ok and "500" in res.error
 
 
 def test_load_level_counts_every_request():
     async def go():
-        async with httpx.AsyncClient(transport=fake_server(), base_url="http://x", headers={"Authorization": "Bearer k"}) as c:
+        async with httpx.AsyncClient(
+            transport=fake_server(), base_url="http://x", headers={"Authorization": "Bearer k"}
+        ) as c:
             return await load_test.run_level(c, "m", ["a", "b"], concurrency=3, n=7, max_tokens=8)
+
     level = asyncio.run(go())
     assert level["requests"] == 7 and level["errors"] == 0 and level["output_tokens_per_s"] > 0
     assert "| 3 |" in load_test.table([level])
@@ -123,7 +129,14 @@ def test_check_api_on_fake_server(monkeypatch):
     monkeypatch.setattr(check_api.httpx, "AsyncClient", lambda **kw: real(transport=fake_server(), **kw))
     results = asyncio.run(check_api.checks("http://x", "k", None))
     assert [ok for _, ok, _ in results] == [True] * len(results), results
-    assert {name for name, _, _ in results} >= {"sortie JSON", "appel d'outil", "raisonnement", "streaming", "refus sans clé", "réponse en français"}
+    assert {name for name, _, _ in results} >= {
+        "sortie JSON",
+        "appel d'outil",
+        "raisonnement",
+        "streaming",
+        "refus sans clé",
+        "réponse en français",
+    }
 
 
 def test_percentile_and_french_detector():

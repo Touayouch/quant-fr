@@ -3,7 +3,7 @@
 set -uo pipefail
 QUANT_LOCK=1
 KEEP=1
-source scripts/kaggle_lib.sh
+source kaggle/quantize_jobs.sh
 setup /kaggle/working/results/final
 add_ref qwen3_8b results/qe1/ref_8b.json
 add_ref qwen3_4b results/qe2/ref.json

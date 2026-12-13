@@ -3,30 +3,23 @@
 # Calibration volontairement minuscule (16 dialogues) : on teste la chaîne, pas la qualité.
 # Chaque étape a une durée maximale, et un échec n'arrête pas les suivantes.
 set -uo pipefail
+source kaggle/env.sh
 OUT=/kaggle/working/results/q0
-LOG=/kaggle/working/logs
 Q=/tmp/quant
 DATA=/kaggle/input
-export HF_HOME=/tmp/hf UV_HTTP_TIMEOUT=300
-mkdir -p "$OUT" "$LOG" "$Q"
+mkdir -p "$OUT" "$Q"
 df -h /tmp /kaggle/working; free -g; nvidia-smi -L
 
-pip install -q uv
-uv venv -q /tmp/vllm_env --python "$(command -v python3)"
-uv pip install --python /tmp/vllm_env/bin/python vllm==0.34.0 > "$LOG/install_vllm.txt" 2>&1 \
-  || { echo "=> installation de vLLM : ÉCHEC"; tail -n 20 "$LOG/install_vllm.txt"; exit 1; }
-uv venv -q /tmp/quant_env --python "$(command -v python3)"
-uv pip install --python /tmp/quant_env/bin/python torch==2.11.0 llmcompressor==0.12.0 > "$LOG/install_quant.txt" 2>&1 \
-  || { echo "=> installation de llm-compressor : ÉCHEC"; tail -n 20 "$LOG/install_quant.txt"; }
-echo "=> installations finies à ${SECONDS} s"
+install_vllm
+install_llmcompressor
 
 check() { # nom modèle
-  timeout 15m /tmp/vllm_env/bin/python scripts/vllm_check.py --name "$1" --model "$2" --out "$OUT" > "$LOG/vllm_$1.txt" 2>&1
+  timeout 15m "$VLLM_PY" scripts/vllm_check.py --name "$1" --model "$2" --out "$OUT" > "$LOG/vllm_$1.txt" 2>&1
   echo "=> vLLM $1 : code $? à ${SECONDS} s"
 }
 quantize() { # nom modèle durée_max options...
   local name=$1 model=$2 max=$3; shift 3
-  timeout "$max" /tmp/quant_env/bin/python scripts/quantize.py --model "$model" --data "$DATA" --n 16 \
+  timeout "$max" "$QUANT_PY" scripts/quantize.py --model "$model" --data "$DATA" --n 16 \
     --out "$Q/$name" "$@" > "$LOG/quant_$name.txt" 2>&1
   local rc=$?
   echo "=> quantification $name : code $rc à ${SECONDS} s"

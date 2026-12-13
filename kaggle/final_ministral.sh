@@ -5,7 +5,7 @@ MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16
 QUANT_LOCK=1
 KEEP=1
 EVAL_OPTS="--tokenizer-mode hf --text-only"
-source scripts/kaggle_lib.sh
+source kaggle/quantize_jobs.sh
 setup /kaggle/working/results/final results/qe4/ref_ministral.json
 rm -f "$R/ref.json"
 add_ref ministral_8b results/qe4/ref_ministral.json

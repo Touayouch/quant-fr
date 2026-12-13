@@ -24,7 +24,7 @@ def bootstrap(values: list[float], n_boot: int = 2000, seed: int = 0) -> tuple[f
 
 
 def merge_seeds(runs: dict[str, dict]) -> dict[str, dict]:
-    """Moyenne par item des tirages nom_s0, nom_s1... ; seules les mesures présentes dans tous les tirages sont gardées."""
+    """Moyenne par item des tirages nom_s0, nom_s1... ; une mesure absente d'un tirage est écartée."""
     groups: dict[str, list[dict]] = {}
     for name, scores in runs.items():
         groups.setdefault(re.sub(r"_s\d+$", "", name), []).append(scores)

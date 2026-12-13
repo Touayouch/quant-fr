@@ -1,6 +1,7 @@
 import json
 
 from quant_fr import business as b
+from quant_fr.business import SCORERS
 
 
 def test_generation_is_deterministic_and_sized():
@@ -21,23 +22,23 @@ def test_score_extraction():
     it = b.extraction(n=1)[0]
     g = dict(it["gold"])
     perfect = "```json\n" + json.dumps(g, ensure_ascii=False) + "\n```"
-    assert b.score_extraction(perfect, it["gold"])["exact"] == 1.0
+    assert SCORERS["extraction"](perfect, it["gold"])["exact"] == 1.0
     g["montant_ttc"] = b.fr_amount(g["montant_ttc"])  # « 1 234,50 € » est accepté
-    assert b.score_extraction(json.dumps(g, ensure_ascii=False), it["gold"])["exact"] == 1.0
+    assert SCORERS["extraction"](json.dumps(g, ensure_ascii=False), it["gold"])["exact"] == 1.0
     g["ville"] = "Paris"
-    s = b.score_extraction(json.dumps(g, ensure_ascii=False), it["gold"])
+    s = SCORERS["extraction"](json.dumps(g, ensure_ascii=False), it["gold"])
     assert s["exact"] == 0.0 and s["fields"] == 0.8
-    assert b.score_extraction("pas de JSON", it["gold"])["valid_json"] == 0.0
+    assert SCORERS["extraction"]("pas de JSON", it["gold"])["valid_json"] == 0.0
 
 
 def test_docqa_answers_are_in_document():
     for it in b.docqa(n_docs=3):
         if it["gold"] is not None:
             assert it["gold"] in it["prompt"]
-    assert b.score_docqa("Le préavis est de 4 semaines.", "4")["correct"] == 1.0
-    assert b.score_docqa("Le préavis est de 14 semaines.", "4")["correct"] == 0.0
-    assert b.score_docqa("« Information absente du document. »", None)["correct"] == 1.0
-    assert b.score_docqa("Information absente du document.", "4")["correct"] == 0.0
+    assert SCORERS["docqa"]("Le préavis est de 4 semaines.", "4")["correct"] == 1.0
+    assert SCORERS["docqa"]("Le préavis est de 14 semaines.", "4")["correct"] == 0.0
+    assert SCORERS["docqa"]("« Information absente du document. »", None)["correct"] == 1.0
+    assert SCORERS["docqa"]("Information absente du document.", "4")["correct"] == 0.0
 
 
 def test_parse_tool_call_formats():
@@ -51,10 +52,11 @@ def test_parse_tool_call_formats():
 
 def test_score_tools():
     gold = {"name": "planifier_reunion", "args": {"date": "2027-03-05", "heure": "14:00", "participant": "Léa Roux"}}
-    out = '<tool_call>{"name": "planifier_reunion", "arguments": {"date": "2027-03-05", "heure": "14h", "participant": "Lea Roux"}}</tool_call>'
-    assert b.score_tools(out, gold)["args"] == 1.0
+    arguments = {"date": "2027-03-05", "heure": "14h", "participant": "Lea Roux"}
+    out = f"<tool_call>{json.dumps({'name': 'planifier_reunion', 'arguments': arguments})}</tool_call>"
+    assert SCORERS["tools"](out, gold)["args"] == 1.0
     wrong = out.replace("14h", "15h")
-    assert b.score_tools(wrong, gold) == {"called": 1.0, "name": 1.0, "args": 0.0}
+    assert SCORERS["tools"](wrong, gold) == {"called": 1.0, "name": 1.0, "args": 0.0}
 
 
 def test_long_context_needle():
@@ -63,12 +65,12 @@ def test_long_context_needle():
     assert len(items) == 3
     for it in items:
         assert it["gold"] in it["prompt"] and 6000 < len(it["prompt"]) < 12000
-    assert b.score_long("Le code est 123 456.", "123456")["correct"] == 1.0
+    assert SCORERS["long"]("Le code est 123 456.", "123456")["correct"] == 1.0
 
 
 def test_tool_call_mistral_without_special_tokens():
     text = 'Un instant.convertir_devise{"montant": 75.5, "de": "USD", "vers": "EUR"}'
     gold = {"name": "convertir_devise", "args": {"montant": 75.5, "de": "USD", "vers": "EUR"}}
-    assert b.score_tools(text, gold)["args"] == 1.0
-    assert b.score_tools(text.replace("75.5", "75"), gold)["args"] == 0.0
+    assert SCORERS["tools"](text, gold)["args"] == 1.0
+    assert SCORERS["tools"](text.replace("75.5", "75"), gold)["args"] == 0.0
     assert b.parse_tool_call("La fonction chercher_client n'est pas disponible.") is None

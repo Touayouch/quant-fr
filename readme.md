@@ -55,7 +55,18 @@ Chaque modèle est comparé à sa version 16 bits d'origine, sur les mêmes ques
 | [docs/plan.md](docs/plan.md) | Le plan de recherche d'origine |
 | `model_cards/` | Une fiche par modèle : mesures, fabrication, limites |
 | `results/` | Les mesures brutes et les tableaux |
-| `scripts/quantize.py`, `scripts/evaluate.py` | Refaire la quantification et les mesures, pour une autre langue par exemple |
+| `src/quant_fr/` | Le serveur, les données de calibration et d'évaluation, les tests métier |
+| `scripts/` | Les commandes : quantifier, évaluer, vérifier un serveur, mesurer sa capacité |
+| `kaggle/` | Les calculs tels que nous les avons lancés, une expérience par fichier |
+
+## Développer
+
+```bash
+pip install -e ".[dev]"
+pytest && ruff check . && ruff format --check .
+```
+
+La quantification demande aussi `pip install -e ".[quant]"`, dans un environnement séparé de vLLM : les deux n'utilisent pas la même version de torch.
 
 ## Licence
 

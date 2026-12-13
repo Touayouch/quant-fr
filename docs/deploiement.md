@@ -37,7 +37,7 @@ Le dossier du modèle doit contenir `config.json` et les fichiers `.safetensors`
 ## 4. Vérifier
 
 ```bash
-pip install httpx
+pip install -e ".[client]"   # depuis la racine du dépôt
 python scripts/check_api.py --url http://localhost:8000 --api-key "$QUANT_FR_API_KEY"
 ```
 

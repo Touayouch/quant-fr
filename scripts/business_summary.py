@@ -1,53 +1,49 @@
-"""Tableau des tests métier : score par tâche et écart apparié avec la référence (IC 95 % par bootstrap).
+"""Tableau des tests métier : score par tâche et écart apparié avec la référence (IC à 95 % par bootstrap).
 
-    python scripts/business_summary.py results/business/qwen3_4b --ref fp16
+python scripts/business_summary.py results/business/qwen3_4b --ref fp16
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quant_fr.stats import bootstrap, paired_deltas  # noqa: E402
+from quant_fr.business import MAIN_METRIC
+from quant_fr.stats import bootstrap, paired_deltas
 
-MAIN = {"extraction": "exact", "docqa": "correct", "tools": "args", "long": "correct"}
-LABEL = {"extraction": "Extraction JSON exacte", "docqa": "Questions sur document", "tools": "Appel d'outil exact",
-         "long": "Info dans un long texte"}
+LABELS = {
+    "extraction": "Extraction JSON exacte",
+    "docqa": "Questions sur document",
+    "tools": "Appel d'outil exact",
+    "long": "Info dans un long texte",
+}
+
+
+def cell(scores: dict[str, float], ref: dict[str, float] | None) -> str:
+    text = f"{100 * sum(scores.values()) / len(scores):.1f} %"
+    if ref:
+        mean, low, high = bootstrap(list(paired_deltas(ref, scores).values()))
+        text += f" ({100 * mean:+.1f} pt [{100 * low:+.1f} ; {100 * high:+.1f}])"
+    return text
 
 
 def table(runs: dict[str, dict], ref: str) -> str:
-    tasks = [t for t in MAIN if any(t in r["scores"] for r in runs.values())]
-    names = [ref] + [n for n in runs if n != ref] if ref in runs else list(runs)
-    lines = ["| Tâche | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
-    for task in tasks:
-        cells = []
-        for n in names:
-            sc = runs[n]["scores"].get(task)
-            if not sc:
-                cells.append("")
-                continue
-            vals = {k: v[MAIN[task]] for k, v in sc.items()}
-            cell = f"{100 * sum(vals.values()) / len(vals):.1f} %"
-            if n != ref and ref in runs and task in runs[ref]["scores"]:
-                base = {k: v[MAIN[task]] for k, v in runs[ref]["scores"][task].items()}
-                d = paired_deltas(base, vals)
-                if d:
-                    mean, lo, hi = bootstrap(list(d.values()))
-                    cell += f" ({100 * mean:+.1f} pt [{100 * lo:+.1f} ; {100 * hi:+.1f}])"
-            cells.append(cell)
-        lines.append(f"| {LABEL[task]} | " + " | ".join(cells) + " |")
+    names = [ref] + [n for n in runs if n != ref]
+    lines = [f"| Tâche | {' | '.join(names)} |", "|---" * (len(names) + 1) + "|"]
+    for task, metric in MAIN_METRIC.items():
+        scores = {n: {k: s[metric] for k, s in runs[n]["scores"][task].items()} for n in names}
+        cells = [cell(scores[n], scores[ref] if n != ref else None) for n in names]
+        lines.append(f"| {LABELS[task]} | {' | '.join(cells)} |")
     return "\n".join(lines)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("dir")
+    ap.add_argument("dir", type=Path)
     ap.add_argument("--ref", default="fp16")
     args = ap.parse_args()
-    runs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(args.dir).glob("*.json"))}
+    runs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(args.dir.glob("*.json"))}
     print(table(runs, args.ref))
 
 

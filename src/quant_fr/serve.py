@@ -39,11 +39,18 @@ class Profile:
 TOOLS = ("--enable-auto-tool-choice", "--tool-call-parser")
 
 PROFILES: dict[str, Profile] = {
-    "qwen3-4b": Profile("Qwen/Qwen3-4B", "qwen3_4b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"),
-    "qwen3-8b": Profile("Qwen/Qwen3-8B", "qwen3_8b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"),
+    "qwen3-4b": Profile(
+        "Qwen/Qwen3-4B", "qwen3_4b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"
+    ),
+    "qwen3-8b": Profile(
+        "Qwen/Qwen3-8B", "qwen3_8b_gptq_mix_n512", ("--reasoning-parser", "qwen3", *TOOLS, "hermes"), "enable_thinking"
+    ),
     # Ministral 3 est multimodal : seule la partie texte est servie, avec son modèle de chat Jinja.
-    "ministral-8b": Profile("mistralai/Ministral-3-8B-Instruct-2512-BF16", "ministral_8b_gptq_mix_n512",
-                            ("--tokenizer-mode", "hf", "--limit-mm-per-prompt", '{"image": 0}', *TOOLS, "mistral")),
+    "ministral-8b": Profile(
+        "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+        "ministral_8b_gptq_mix_n512",
+        ("--tokenizer-mode", "hf", "--limit-mm-per-prompt", '{"image": 0}', *TOOLS, "mistral"),
+    ),
 }
 
 
@@ -67,7 +74,9 @@ def build_command(env: dict[str, str], check_files: bool = True) -> list[str]:
 
     key = env.get("QUANT_FR_API_KEY", "").strip()
     if not key and not _flag(env, "QUANT_FR_ALLOW_NO_API_KEY"):
-        raise ConfigError("QUANT_FR_API_KEY est vide : définissez une clé, ou QUANT_FR_ALLOW_NO_API_KEY=1 pour un essai local")
+        raise ConfigError(
+            "QUANT_FR_API_KEY est vide : définissez une clé, ou QUANT_FR_ALLOW_NO_API_KEY=1 pour un essai local"
+        )
 
     try:
         memory = float(env.get("QUANT_FR_GPU_MEMORY", "0.90"))
@@ -77,17 +86,29 @@ def build_command(env: dict[str, str], check_files: bool = True) -> list[str]:
     except ValueError as e:
         raise ConfigError(f"valeur numérique invalide : {e}") from None
     if not 0.1 <= memory <= 0.98 or max_len < 512 or tp < 1:
-        raise ConfigError("QUANT_FR_GPU_MEMORY doit être entre 0.1 et 0.98, QUANT_FR_MAX_MODEL_LEN >= 512, QUANT_FR_TP >= 1")
+        raise ConfigError(
+            "QUANT_FR_GPU_MEMORY doit être entre 0.1 et 0.98, QUANT_FR_MAX_MODEL_LEN >= 512, QUANT_FR_TP >= 1"
+        )
 
     cmd = [
-        "vllm", "serve", str(model),
-        "--served-model-name", f"quant-fr-{name}",
-        "--host", "0.0.0.0", "--port", str(port),
+        "vllm",
+        "serve",
+        str(model),
+        "--served-model-name",
+        f"quant-fr-{name}",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        str(port),
         # fp16 : les poids 4 bits de vLLM ne marchent pas en bf16 sur les T4 (sm75), et fp16 marche partout.
-        "--dtype", "float16",
-        "--max-model-len", str(max_len),
-        "--gpu-memory-utilization", str(memory),
-        "--tensor-parallel-size", str(tp),
+        "--dtype",
+        "float16",
+        "--max-model-len",
+        str(max_len),
+        "--gpu-memory-utilization",
+        str(memory),
+        "--tensor-parallel-size",
+        str(tp),
         *profile.vllm_args,
     ]
     if profile.thinking_key:

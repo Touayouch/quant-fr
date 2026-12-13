@@ -14,14 +14,12 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import sys
 import time
 from pathlib import Path
 
 import httpx
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quant_fr.client import Result, headers, percentile, stream_chat  # noqa: E402
+from quant_fr.client import Result, headers, percentile, stream_chat
 
 PROMPTS = [
     "Rédige un e-mail poli pour reporter une réunion client à la semaine prochaine.",
@@ -52,8 +50,9 @@ def load_prompts(path: str | None) -> list[str]:
     return rows
 
 
-async def run_level(client: httpx.AsyncClient, model: str, prompts: list[str], concurrency: int, n: int,
-                    max_tokens: int) -> dict:
+async def run_level(
+    client: httpx.AsyncClient, model: str, prompts: list[str], concurrency: int, n: int, max_tokens: int
+) -> dict:
     queue: asyncio.Queue[str] = asyncio.Queue()
     for i in range(n):
         queue.put_nowait(prompts[i % len(prompts)])
@@ -71,16 +70,25 @@ async def run_level(client: httpx.AsyncClient, model: str, prompts: list[str], c
     ttft = [r.ttft for r in ok if r.ttft is not None]
     lat = [r.latency for r in ok]
     # vitesse vue par chaque utilisateur une fois la réponse commencée
-    speed = [(r.output_tokens - 1) / (r.latency - r.ttft) for r in ok
-             if r.ttft is not None and r.output_tokens > 1 and r.latency > r.ttft]
+    speed = [
+        (r.output_tokens - 1) / (r.latency - r.ttft)
+        for r in ok
+        if r.ttft is not None and r.output_tokens > 1 and r.latency > r.ttft
+    ]
     return {
-        "concurrency": concurrency, "requests": len(results), "errors": len(results) - len(ok),
+        "concurrency": concurrency,
+        "requests": len(results),
+        "errors": len(results) - len(ok),
         "first_error": next((r.error for r in results if not r.ok), ""),
-        "seconds": round(wall, 2), "requests_per_s": round(len(ok) / wall, 3),
+        "seconds": round(wall, 2),
+        "requests_per_s": round(len(ok) / wall, 3),
         "output_tokens_per_s": round(sum(r.output_tokens for r in ok) / wall, 1),
-        "ttft_p50": percentile(ttft, 50), "ttft_p95": percentile(ttft, 95),
-        "latency_p50": percentile(lat, 50), "latency_p95": percentile(lat, 95),
-        "user_tok_s_p50": percentile(speed, 50), "user_tok_s_p10": percentile(speed, 10),
+        "ttft_p50": percentile(ttft, 50),
+        "ttft_p95": percentile(ttft, 95),
+        "latency_p50": percentile(lat, 50),
+        "latency_p95": percentile(lat, 95),
+        "user_tok_s_p50": percentile(speed, 50),
+        "user_tok_s_p10": percentile(speed, 10),
     }
 
 
@@ -88,27 +96,36 @@ def table(levels: list[dict]) -> str:
     def s(x: float | None) -> str:
         return "—" if x is None else f"{x:.2f}"
 
-    lines = ["| Utilisateurs simultanés | Requêtes/s | Tokens générés/s | 1er token médian (s) | 1er token p95 (s) "
-             "| Réponse médiane (s) | Réponse p95 (s) | Tokens/s par utilisateur (médiane) | Erreurs |", "|" + "---|" * 9]
+    lines = [
+        "| Utilisateurs simultanés | Requêtes/s | Tokens générés/s | 1er token médian (s) | 1er token p95 (s) "
+        "| Réponse médiane (s) | Réponse p95 (s) | Tokens/s par utilisateur (médiane) | Erreurs |",
+        "|" + "---|" * 9,
+    ]
     for r in levels:
-        lines.append(f"| {r['concurrency']} | {r['requests_per_s']:.2f} | {r['output_tokens_per_s']:.0f} | {s(r['ttft_p50'])} "
-                     f"| {s(r['ttft_p95'])} | {s(r['latency_p50'])} | {s(r['latency_p95'])} | {s(r.get('user_tok_s_p50'))} "
-                     f"| {r['errors']}/{r['requests']} |")
+        lines.append(
+            f"| {r['concurrency']} | {r['requests_per_s']:.2f} | {r['output_tokens_per_s']:.0f} | {s(r['ttft_p50'])} "
+            f"| {s(r['ttft_p95'])} | {s(r['latency_p50'])} | {s(r['latency_p95'])} | {s(r.get('user_tok_s_p50'))} "
+            f"| {r['errors']}/{r['requests']} |"
+        )
     return "\n".join(lines)
 
 
 async def main_async(args: argparse.Namespace) -> list[dict]:
     prompts = load_prompts(args.prompts)
     limits = httpx.Limits(max_connections=max(args.concurrency) + 4)
-    async with httpx.AsyncClient(base_url=args.url, headers=headers(args.api_key), timeout=args.timeout,
-                                 limits=limits) as client:
+    async with httpx.AsyncClient(
+        base_url=args.url, headers=headers(args.api_key), timeout=args.timeout, limits=limits
+    ) as client:
         warm = await stream_chat(client, args.model, [{"role": "user", "content": prompts[0]}], 16)
         if not warm.ok:
             raise SystemExit(f"le serveur ne répond pas correctement : {warm.error}")
         levels = []
         for c in args.concurrency:
             level = await run_level(client, args.model, prompts, c, max(args.requests, 2 * c), args.max_tokens)
-            print(f"=> {c} utilisateur(s) : {level['output_tokens_per_s']} tokens/s, erreurs {level['errors']}", flush=True)
+            print(
+                f"=> {c} utilisateur(s) : {level['output_tokens_per_s']} tokens/s, erreurs {level['errors']}",
+                flush=True,
+            )
             levels.append(level)
         return levels
 
@@ -130,8 +147,12 @@ def main() -> None:
     levels = asyncio.run(main_async(args))
     print(table(levels))
     if args.out:
-        Path(args.out).write_text(json.dumps({"model": args.model, "max_tokens": args.max_tokens, "levels": levels},
-                                             indent=2, ensure_ascii=False), encoding="utf-8")
+        Path(args.out).write_text(
+            json.dumps(
+                {"model": args.model, "max_tokens": args.max_tokens, "levels": levels}, indent=2, ensure_ascii=False
+            ),
+            encoding="utf-8",
+        )
 
 
 if __name__ == "__main__":

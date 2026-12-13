@@ -1,6 +1,6 @@
 """Renote les réponses enregistrées par business_eval.py, sans GPU (après une correction de la notation).
 
-    python scripts/business_rescore.py results/business/*/*.json
+python scripts/business_rescore.py results/business/*/*.json
 """
 
 from __future__ import annotations
@@ -9,8 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quant_fr import business  # noqa: E402
+from quant_fr import business
 
 
 def main() -> None:
