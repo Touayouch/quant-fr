@@ -16,6 +16,8 @@ Trois modèles ouverts compressés en 4 bits avec des dialogues français et ang
 
 ## Démarrer
 
+Les modèles ne sont pas encore en téléchargement : leur publication sur Hugging Face est en préparation. Le serveur attend un sous-dossier par modèle dans `deploy/models`.
+
 ```bash
 cd deploy && cp .env.example .env   # choisir le modèle et une clé d'API
 docker compose up -d --build
