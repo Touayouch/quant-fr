@@ -1,6 +1,7 @@
 ---
 license: apache-2.0
 base_model: Qwen/Qwen3-8B
+base_model_relation: quantized
 language: [fr, en]
 pipeline_tag: text-generation
 tags: [gptq, w4a16, 4-bit, vllm, french, llm-compressor]
@@ -31,20 +32,22 @@ accord avec le 16 bits que Wikipédia.
 
 Face au GPTQ public, sur les mêmes questions : Belebele FR **+1,8 pt** [+0,3 ; +3,2] et accord **+1,0 pt** [+0,7 ; +1,4].
 Les écarts sont appariés, avec un intervalle de confiance à 95 % par bootstrap. Le détail est dans
-`results/final/summary_qwen3_8b.md`.
+[`results/final/summary_qwen3_8b.md`](https://github.com/Touayouch/quant-fr/blob/main/results/final/summary_qwen3_8b.md).
 
 ## Utilisation
 
-Avec le serveur QUANT-FR (Docker, API compatible OpenAI, voir `docs/deploiement.md`) :
+Avec le [serveur QUANT-FR](https://github.com/Touayouch/quant-fr) (Docker, API compatible OpenAI, voir le
+[guide de déploiement](https://github.com/Touayouch/quant-fr/blob/main/docs/deploiement.md)), depuis le dossier `deploy/` :
 
 ```bash
+hf download Hassan-touayouch/QUANT-FR-Qwen3-8B --local-dir models/qwen3_8b_gptq_mix_n512
 QUANT_FR_PROFILE=qwen3-8b QUANT_FR_API_KEY=... docker compose up -d
 ```
 
 Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
-vllm serve ./qwen3_8b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
+vllm serve Hassan-touayouch/QUANT-FR-Qwen3-8B --dtype float16 --max-model-len 8192 \
   --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}' \
   --enable-auto-tool-choice --tool-call-parser hermes
 ```

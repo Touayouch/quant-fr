@@ -1,6 +1,7 @@
 ---
 license: apache-2.0
 base_model: Qwen/Qwen3-4B
+base_model_relation: quantized
 language: [fr, en]
 pipeline_tag: text-generation
 tags: [gptq, w4a16, 4-bit, vllm, french, llm-compressor]
@@ -29,23 +30,25 @@ français et anglais** (questions de chat réelles, réponses régénérées par
 Face au GPTQ public, sur les mêmes questions : accord FR **+1,6 pt** [+1,2 ; +2,0], nll FR −0,005 [−0,010 ; −0,001].
 Face à l'AWQ public : accord FR **+1,9 pt** [+1,5 ; +2,4], nll FR −0,074 [−0,080 ; −0,068].
 Les écarts sont appariés, avec un intervalle de confiance à 95 % par bootstrap. Le détail est dans
-`results/final/summary_qwen3_4b.md`.
+[`results/final/summary_qwen3_4b.md`](https://github.com/Touayouch/quant-fr/blob/main/results/final/summary_qwen3_4b.md).
 
 Sur ce modèle, l'étude a aussi comparé la calibration en anglais seul et en français + anglais (3 tirages) : le
-mélange baisse la perte en français (nll −0,046, accord +1,25 pt) sans rien coûter en anglais (`results/qe2/`).
+mélange baisse la perte en français (nll −0,046, accord +1,25 pt) sans rien coûter en anglais ([`results/qe2/`](https://github.com/Touayouch/quant-fr/tree/main/results/qe2/)).
 
 ## Utilisation
 
-Avec le serveur QUANT-FR (Docker, API compatible OpenAI, voir `docs/deploiement.md`) :
+Avec le [serveur QUANT-FR](https://github.com/Touayouch/quant-fr) (Docker, API compatible OpenAI, voir le
+[guide de déploiement](https://github.com/Touayouch/quant-fr/blob/main/docs/deploiement.md)), depuis le dossier `deploy/` :
 
 ```bash
+hf download Hassan-touayouch/QUANT-FR-Qwen3-4B --local-dir models/qwen3_4b_gptq_mix_n512
 QUANT_FR_PROFILE=qwen3-4b QUANT_FR_API_KEY=... docker compose up -d
 ```
 
 Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
-vllm serve ./qwen3_4b_gptq_mix_n512 --dtype float16 --max-model-len 8192 \
+vllm serve Hassan-touayouch/QUANT-FR-Qwen3-4B --dtype float16 --max-model-len 8192 \
   --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}' \
   --enable-auto-tool-choice --tool-call-parser hermes
 ```
@@ -64,7 +67,7 @@ Sur un T4, en chat : 64 utilisateurs simultanés servis (maximum testé), 819 to
 avec un seul utilisateur, 66 tokens/s.
 
 Avec le drafter EAGLE-FR (décodage spéculatif, mesure hors ligne), le débit en français monte encore d'environ 60 % pour
-une seule question à la fois, et de 12 % pour 32 (`results/qe5/`). Ce drafter n'est pas fourni avec le modèle.
+une seule question à la fois, et de 12 % pour 32 ([`results/qe5/`](https://github.com/Touayouch/quant-fr/tree/main/results/qe5/)). Ce drafter n'est pas fourni avec le modèle.
 
 ## Fabrication
 

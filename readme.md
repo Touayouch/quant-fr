@@ -12,14 +12,15 @@ Trois modèles ouverts compressés en 4 bits avec des dialogues français et ang
 | [Qwen3-4B](model_cards/qwen3_4b/README.md) | 2,7 Go (8,0) | 8 Go | 64 | Petit GPU, tâches simples |
 | [Ministral-3-8B](model_cards/ministral_8b/README.md) | 6,8 Go (17,8) | 16 Go | 16 | Modèle de Mistral AI, texte seulement |
 
+Téléchargement sur Hugging Face : [QUANT-FR-Qwen3-8B](https://huggingface.co/Hassan-touayouch/QUANT-FR-Qwen3-8B), [QUANT-FR-Qwen3-4B](https://huggingface.co/Hassan-touayouch/QUANT-FR-Qwen3-4B), [QUANT-FR-Ministral-3-8B](https://huggingface.co/Hassan-touayouch/QUANT-FR-Ministral-3-8B).
+
 « Utilisateurs » : nombre d'utilisateurs simultanés, pour des questions courtes, avec un premier mot en 2 s au plus (p95) et au moins 10 tokens/s pour 90 % d'entre eux. 64 est le plus haut niveau testé.
 
 ## Démarrer
 
-Les modèles ne sont pas encore en téléchargement : leur publication sur Hugging Face est en préparation. Le serveur attend un sous-dossier par modèle dans `deploy/models`.
-
 ```bash
 cd deploy && cp .env.example .env   # choisir le modèle et une clé d'API
+hf download Hassan-touayouch/QUANT-FR-Qwen3-8B --local-dir models/qwen3_8b_gptq_mix_n512
 docker compose up -d --build
 ```
 

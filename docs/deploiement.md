@@ -23,14 +23,17 @@ Vérification : `docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 
 ## 3. Installer
 
 ```bash
-git clone <adresse du dépôt> quant-fr && cd quant-fr/deploy
+git clone https://github.com/Touayouch/quant-fr.git quant-fr && cd quant-fr/deploy
 cp .env.example .env
 # Dans .env : choisir QUANT_FR_PROFILE, mettre une longue clé dans QUANT_FR_API_KEY
 # (par exemple : openssl rand -hex 32) et un mot de passe Grafana.
-mkdir -p models   # y copier le dossier du modèle, par exemple models/qwen3_8b_gptq_mix_n512/
+pip install -U huggingface_hub   # fournit la commande hf
+hf download Hassan-touayouch/QUANT-FR-Qwen3-8B --local-dir models/qwen3_8b_gptq_mix_n512
 docker compose up -d --build
 docker compose logs -f quant-fr   # attendre « Application startup complete » (1 à 5 minutes)
 ```
+
+Pour les autres modèles : `QUANT-FR-Qwen3-4B` dans `models/qwen3_4b_gptq_mix_n512`, et `QUANT-FR-Ministral-3-8B` dans `models/ministral_8b_gptq_mix_n512`.
 
 Le dossier du modèle doit contenir `config.json` et les fichiers `.safetensors`. Si son nom diffère, indiquez son chemin dans le conteneur avec `QUANT_FR_MODEL_PATH`.
 
