@@ -33,7 +33,7 @@ docker compose up -d --build
 docker compose logs -f quant-fr   # attendre « Application startup complete » (1 à 5 minutes)
 ```
 
-Pour les autres modèles : `QUANT-FR-Qwen3-4B` dans `models/qwen3_4b_gptq_mix_n512`, et `QUANT-FR-Ministral-3-8B` dans `models/ministral_8b_gptq_mix_n512`.
+Pour les autres modèles : la branche `qwen3-4b` dans `models/qwen3_4b_gptq_mix_n512`, et la branche `ministral-3-8b` dans `models/ministral_8b_gptq_mix_n512`.
 
 Le dossier du modèle doit contenir `config.json` et les fichiers `.safetensors`. Si son nom diffère, indiquez son chemin dans le conteneur avec `QUANT_FR_MODEL_PATH`.
 

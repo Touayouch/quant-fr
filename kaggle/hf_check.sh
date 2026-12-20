@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Télécharge les trois modèles publiés sur Hugging Face, sans compte, puis vérifie le serveur avec chacun.
+# Télécharge les trois branches du dépôt Hugging Face, sans compte, puis vérifie le serveur avec chacune.
 set -uo pipefail
 source kaggle/env.sh
 R=/kaggle/working/results/hf
@@ -7,9 +7,9 @@ mkdir -p "$R"
 install_vllm httpx
 KEY=$(openssl rand -hex 16)
 
-check() { # gpu port profil dépôt
+check() { # gpu port profil branche
   local dir=/tmp/models/$3 name=$3
-  if ! hf download "Hassan-touayouch/$4" --local-dir "$dir" > "$LOG/download_$name.txt" 2>&1; then
+  if ! hf download Hassan-touayouch/QUANT-FR --revision "$4" --local-dir "$dir" > "$LOG/download_$name.txt" 2>&1; then
     echo "=> $name : téléchargement ÉCHEC"
     tail -n 10 "$LOG/download_$name.txt"
     return
@@ -25,9 +25,9 @@ check() { # gpu port profil dépôt
   stop_server
 }
 {
-  check 0 8000 qwen3-4b QUANT-FR-Qwen3-4B
-  check 0 8000 qwen3-8b QUANT-FR-Qwen3-8B
+  check 0 8000 qwen3-4b qwen3-4b
+  check 0 8000 qwen3-8b qwen3-8b
 } &
-check 1 8001 ministral-8b QUANT-FR-Ministral-3-8B &
+check 1 8001 ministral-8b ministral-3-8b &
 wait
 echo "=> fini à ${SECONDS} s"
