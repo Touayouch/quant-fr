@@ -28,7 +28,7 @@ cp .env.example .env
 # Dans .env : choisir QUANT_FR_PROFILE, mettre une longue clé dans QUANT_FR_API_KEY
 # (par exemple : openssl rand -hex 32) et un mot de passe Grafana.
 pip install -U huggingface_hub   # fournit la commande hf
-hf download Hassan-touayouch/QUANT-FR-Qwen3-8B --local-dir models/qwen3_8b_gptq_mix_n512
+hf download Hassan-touayouch/QUANT-FR --revision qwen3-8b --local-dir models/qwen3_8b_gptq_mix_n512
 docker compose up -d --build
 docker compose logs -f quant-fr   # attendre « Application startup complete » (1 à 5 minutes)
 ```

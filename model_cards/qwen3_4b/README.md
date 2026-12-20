@@ -41,14 +41,14 @@ Avec le [serveur QUANT-FR](https://github.com/Touayouch/quant-fr) (Docker, API c
 [guide de déploiement](https://github.com/Touayouch/quant-fr/blob/main/docs/deploiement.md)), depuis le dossier `deploy/` :
 
 ```bash
-hf download Hassan-touayouch/QUANT-FR-Qwen3-4B --local-dir models/qwen3_4b_gptq_mix_n512
+hf download Hassan-touayouch/QUANT-FR --revision qwen3-4b --local-dir models/qwen3_4b_gptq_mix_n512
 QUANT_FR_PROFILE=qwen3-4b QUANT_FR_API_KEY=... docker compose up -d
 ```
 
 Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
-vllm serve Hassan-touayouch/QUANT-FR-Qwen3-4B --dtype float16 --max-model-len 8192 \
+vllm serve Hassan-touayouch/QUANT-FR --revision qwen3-4b --dtype float16 --max-model-len 8192 \
   --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking": false}' \
   --enable-auto-tool-choice --tool-call-parser hermes
 ```

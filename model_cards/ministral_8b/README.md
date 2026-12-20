@@ -37,14 +37,14 @@ Avec le [serveur QUANT-FR](https://github.com/Touayouch/quant-fr) (Docker, API c
 [guide de déploiement](https://github.com/Touayouch/quant-fr/blob/main/docs/deploiement.md)), depuis le dossier `deploy/` :
 
 ```bash
-hf download Hassan-touayouch/QUANT-FR-Ministral-3-8B --local-dir models/ministral_8b_gptq_mix_n512
+hf download Hassan-touayouch/QUANT-FR --revision ministral-3-8b --local-dir models/ministral_8b_gptq_mix_n512
 QUANT_FR_PROFILE=ministral-8b QUANT_FR_API_KEY=... docker compose up -d
 ```
 
 Ou directement avec vLLM (≥ 0.34) :
 
 ```bash
-vllm serve Hassan-touayouch/QUANT-FR-Ministral-3-8B --dtype float16 --max-model-len 8192 \
+vllm serve Hassan-touayouch/QUANT-FR --revision ministral-3-8b --dtype float16 --max-model-len 8192 \
   --tokenizer-mode hf --limit-mm-per-prompt '{"image": 0}' \
   --enable-auto-tool-choice --tool-call-parser mistral
 ```
